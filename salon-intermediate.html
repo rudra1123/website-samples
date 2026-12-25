@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glow Studio Salon — Hair, Skin &amp; Bridal</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root { --plum:#4a1942; --rose:#c2185b; --gold:#d4a017; --cream:#fdf6f9; }
+  body { font-family:'Segoe UI', Arial, sans-serif; color:#33202e; background:var(--cream); line-height:1.65; }
+  header { position:sticky; top:0; z-index:10; background:rgba(74,25,66,.97); color:#fff; padding:14px 22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  .logo { font-size:23px; font-weight:700; letter-spacing:.5px; }
+  .logo span { color:var(--gold); }
+  nav a { color:#f8d7e8; text-decoration:none; margin-left:18px; font-size:15px; }
+  nav a:hover { color:#fff; }
+  .hero { text-align:center; color:#fff; padding:84px 20px; background:radial-gradient(circle at 20% 20%, #8e2a72 0, transparent 45%), radial-gradient(circle at 85% 80%, #d4a01755 0, transparent 40%), linear-gradient(135deg,#4a1942,#7b1e5e); }
+  .hero h1 { font-size:42px; line-height:1.2; margin-bottom:12px; }
+  .hero p { font-size:17px; max-width:560px; margin:0 auto 26px; color:#fbe4f1; }
+  .btn { display:inline-block; padding:13px 30px; border-radius:30px; text-decoration:none; font-weight:700; margin:4px; }
+  .btn-wa { background:#25d366; color:#fff; }
+  .btn-ghost { border:2px solid #fff; color:#fff; }
+  section { max-width:1020px; margin:0 auto; padding:52px 20px; }
+  h2 { font-size:30px; text-align:center; color:var(--plum); margin-bottom:8px; }
+  .sub { text-align:center; color:#8a6b80; margin-bottom:30px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; }
+  .service { background:#fff; border-radius:16px; padding:22px; box-shadow:0 6px 20px rgba(74,25,66,.08); transition:transform .25s ease, box-shadow .25s ease; }
+  .service:hover { transform:translateY(-5px); box-shadow:0 12px 28px rgba(74,25,66,.16); }
+  .service h3 { color:var(--rose); margin-bottom:6px; font-size:18px; }
+  .service p { font-size:14px; color:#6d5566; }
+  .service .price { margin-top:12px; font-weight:800; font-size:18px; color:var(--plum); }
+  .offer { background:linear-gradient(90deg,var(--rose),#8e2a72); color:#fff; text-align:center; padding:26px 20px; border-radius:16px; margin-top:8px; }
+  .offer strong { font-size:22px; }
+  .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; }
+  .tile { height:160px; border-radius:16px; display:flex; align-items:flex-end; padding:14px; color:#fff; font-weight:700; text-shadow:0 1px 6px rgba(0,0,0,.45); }
+  .t1 { background:linear-gradient(150deg,#f8bbd0,#c2185b); }
+  .t2 { background:linear-gradient(150deg,#ce93d8,#6a1b9a); }
+  .t3 { background:repeating-linear-gradient(45deg,#4a1942 0 18px,#7b1e5e 18px 36px); }
+  .t4 { background:radial-gradient(circle at 30% 30%,#ffe082,#d4a017); }
+  .t5 { background:linear-gradient(150deg,#80cbc4,#00695c); }
+  .t6 { background:linear-gradient(150deg,#ffab91,#d84315); }
+  .quote { background:#fff; border-radius:16px; padding:24px; box-shadow:0 6px 20px rgba(74,25,66,.08); }
+  .stars { color:var(--gold); letter-spacing:2px; margin-bottom:8px; }
+  .quote .who { margin-top:12px; font-weight:700; color:var(--plum); }
+  .visit { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; text-align:center; }
+  .visit .card { background:#fff; border-radius:16px; padding:22px; box-shadow:0 6px 20px rgba(74,25,66,.08); }
+  footer { background:var(--plum); color:#e9c9dd; text-align:center; padding:26px 16px 90px; font-size:14px; }
+  .wa-float { position:fixed; right:18px; bottom:18px; background:#25d366; color:#fff; padding:14px 22px; border-radius:30px; text-decoration:none; font-weight:700; box-shadow:0 6px 18px rgba(0,0,0,.3); z-index:20; }
+  @media (max-width:600px){ .hero h1{font-size:31px;} header{justify-content:center;} nav a{margin:0 8px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Glow <span>Studio</span> Salon</div>
+  <nav><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a></nav>
+</header>
+
+<div class="hero">
+  <h1>Look Beautiful,<br>Feel Confident</h1>
+  <p>Haircuts, facials, bridal makeup and complete grooming by expert stylists, all within your budget.</p>
+  <a class="btn btn-wa" href="https://wa.me/919999999999?text=Hello!%20I%20would%20like%20to%20book%20an%20appointment">Book on WhatsApp</a>
+  <a class="btn btn-ghost" href="#services">View Price List</a>
+</div>
+
+<section id="services">
+  <h2>Our Services</h2>
+  <p class="sub">Clear pricing with no hidden charges</p>
+  <div class="grid">
+    <div class="service"><h3>Haircut &amp; Styling</h3><p>A fresh new look with a wash, cut and blow-dry.</p><div class="price">From ₹299</div></div>
+    <div class="service"><h3>Global Hair Colour</h3><p>Ammonia-free colour with shine and a smooth finish.</p><div class="price">From ₹1,499</div></div>
+    <div class="service"><h3>Glow Facial</h3><p>Deep cleansing, tan removal and an instant glow.</p><div class="price">From ₹799</div></div>
+    <div class="service"><h3>Bridal Makeup</h3><p>HD or airbrush makeup, hairstyling and draping included.</p><div class="price">From ₹7,999</div></div>
+    <div class="service"><h3>Keratin / Smoothening</h3><p>A silky-smooth treatment for frizzy hair.</p><div class="price">From ₹2,999</div></div>
+    <div class="service"><h3>Mani-Pedi Spa</h3><p>Relaxing spa care for your hands and feet.</p><div class="price">From ₹599</div></div>
+  </div>
+  <div class="offer"><strong>First Visit Offer — 20% OFF</strong><br>When you book on WhatsApp. Terms and conditions apply.</div>
+</section>
+
+<section id="gallery">
+  <h2>Our Work</h2>
+  <p class="sub">A style for every occasion</p>
+  <div class="gallery">
+    <div class="tile t1">Bridal Look</div>
+    <div class="tile t2">Hair Colour</div>
+    <div class="tile t3">Party Makeup</div>
+    <div class="tile t4">Glow Facial</div>
+    <div class="tile t5">Hair Spa</div>
+    <div class="tile t6">Henna &amp; Celebration Looks</div>
+  </div>
+</section>
+
+<section id="reviews">
+  <h2>What Our Customers Say</h2>
+  <p class="sub">Real reviews from happy customers</p>
+  <div class="grid">
+    <div class="quote"><div class="stars">★★★★★</div><p>"My bridal makeup was so beautiful that everyone kept asking where I had it done. It stayed fresh all day!"</p><div class="who">— Priya S.</div></div>
+    <div class="quote"><div class="stars">★★★★★</div><p>"My haircut looked exactly like the photo I showed them. The staff were very polite."</p><div class="who">— Anjali M.</div></div>
+    <div class="quote"><div class="stars">★★★★★</div><p>"The glow after my facial was clearly visible, and the price was lower than other salons."</p><div class="who">— Sneha R.</div></div>
+  </div>
+</section>
+
+<section id="visit">
+  <h2>Visit Us</h2>
+  <p class="sub">Message us on WhatsApp to book an appointment</p>
+  <div class="visit">
+    <div class="card"><h3>Opening Hours</h3><p>Open daily, 10 AM to 8 PM<br>Open on Sundays</p></div>
+    <div class="card"><h3>Address</h3><p>First Floor, MG Road<br>Near Metro Station, Delhi</p></div>
+    <div class="card"><h3>Booking</h3><p>+91 99999 99999<br>Walk-ins are also welcome</p></div>
+  </div>
+</section>
+
+<footer>
+  <p>Glow Studio Salon — Hair, Skin &amp; Bridal</p>
+  <p style="margin-top:6px; font-size:12px; opacity:.8;">Sample design by Rudra Pratap Singh</p>
+</footer>
+<a class="wa-float" href="https://wa.me/919999999999?text=Hello!%20I%20would%20like%20to%20book%20an%20appointment">Book on WhatsApp</a>
+</body>
+</html>
