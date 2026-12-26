@@ -1,0 +1,11 @@
+# Website Samples by Rudra Pratap Singh
+
+> Sample websites and a school automation demo built by Rudra Pratap Singh, a website developer for small and big businesses.
+
+## Pages
+- [Website Samples](https://rudra1123.github.io/website-samples/): Salon, coaching and restaurant sample websites.
+- [School Automation Sample](https://rudra1123.github.io/website-samples/automation/): Coaching website with admission enquiry form and WhatsApp automation flow demo.
+
+## Services
+- Business websites (Basic, Standard, Premium)
+- WhatsApp enquiry and automation setup for schools, clinics, gyms and hotels
