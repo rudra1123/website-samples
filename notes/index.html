@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code Aur Class Notes — AKTU Exam Notes</title>
+<meta name="description" content="Detailed unit-wise AKTU exam notes in simple English. Read the first 4 pages of every unit free. ₹15 per unit, all 5 units ₹75.">
+<style>
+:root{--bg:#070b1a;--card:#0e1530;--card2:#121c3f;--line:#22305e;--txt:#eef1ff;--mut:#a7b0d8;--acc:#22d3ee;--acc2:#8b5cf6;--ok:#34d399;--warn:#fbbf24;--bad:#f87171}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#1e2a5e 0,transparent 60%),var(--bg);color:var(--txt);line-height:1.55}
+a{color:var(--acc);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;background:rgba(7,11,26,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:50}
+.nav{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--txt)}
+.logo .mark{background:linear-gradient(135deg,var(--acc),var(--acc2));border-radius:10px;padding:6px 9px;font-size:15px;color:#fff}
+.logo small{display:block;font-size:11px;color:var(--mut);font-weight:600}
+.nav .sp{flex:1}
+.nav a.nl{color:var(--txt);font-weight:600;font-size:15px;padding:8px 10px}
+.btn{display:inline-block;border:0;cursor:pointer;font-weight:700;border-radius:999px;padding:11px 22px;font-size:15px;color:#fff;background:linear-gradient(90deg,#0891b2,var(--acc2));transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn.small{padding:8px 16px;font-size:14px}
+.btn:disabled{opacity:.55;cursor:wait}
+.hero{padding:56px 0 30px}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:12.5px;letter-spacing:.06em;color:var(--acc);font-weight:700}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.08;margin:18px 0 14px;font-weight:900}
+h1 .grad{background:linear-gradient(90deg,var(--acc),#818cf8,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:17px;max-width:640px}
+.hero p b{color:var(--txt)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-weight:700;font-size:14.5px}
+.chip.hot{border-color:#7f1d3a;background:#2a0f1e;color:#fda4af}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:26px 0 8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.stat b{font-size:30px;display:block}
+.stat span{color:var(--mut);font-size:14px}
+section{padding:34px 0}
+h2{font-size:28px;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card .tag{font-size:12px;font-weight:800;letter-spacing:.07em;color:var(--acc)}
+.card h3{font-size:19px;line-height:1.3}
+.card p{color:var(--mut);font-size:14.5px;flex:1}
+.price{font-size:22px;font-weight:900}
+.price s{color:var(--mut);font-size:15px;font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bundle{border:1.5px solid var(--acc2);background:linear-gradient(135deg,#151b45,#1d1145)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.step b.n{color:var(--acc);font-size:14px;letter-spacing:.05em}
+.step p{color:var(--mut);font-size:14.5px;margin-top:6px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700}
+.faq p{color:var(--mut);margin-top:8px;font-size:15px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut);font-size:14.5px}
+footer .row{gap:18px}
+.modal{position:fixed;inset:0;background:rgba(3,6,18,.78);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:22px 14px;z-index:100}
+.modal.open{display:flex}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:20px;max-width:560px;width:100%;padding:24px;position:relative}
+.sheet.wide{max-width:760px}
+.x{position:absolute;top:12px;right:14px;background:none;border:0;color:var(--mut);font-size:24px;cursor:pointer}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input[type=text],input[type=tel],input[type=password],input[type=file]{width:100%;background:#0a1128;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--txt);font-size:16px}
+.msg{border-radius:12px;padding:11px 14px;font-size:14.5px;margin-top:14px;display:none}
+.msg.err{display:block;background:#2a0f16;border:1px solid #7f1d2d;color:#fecdd3}
+.msg.ok{display:block;background:#06281c;border:1px solid #065f46;color:#a7f3d0}
+.msg.info{display:block;background:#0b2440;border:1px solid #155e75;color:#bae6fd}
+.upibox{background:#0a1128;border:1px dashed var(--acc);border-radius:14px;padding:16px;text-align:center;margin-top:8px}
+.upibox .id{font-size:19px;font-weight:900;letter-spacing:.02em;word-break:break-all}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-top:14px}
+.pages img{width:100%;border-radius:10px;border:1px solid var(--line);background:#fff}
+.tabs{display:flex;gap:8px;margin:14px 0 4px}
+.tabs button{flex:1;padding:10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);font-weight:700;cursor:pointer}
+.tabs button.on{background:linear-gradient(90deg,#0891b2,var(--acc2));color:#fff;border-color:transparent}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#111c42;border:1px solid var(--acc);color:var(--txt);padding:12px 20px;border-radius:999px;font-weight:700;display:none;z-index:200;max-width:92vw;text-align:center}
+.owned{color:var(--ok);font-weight:800}
+@media(max-width:640px){.nav a.nl{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#"><span class="mark">&lt;/&gt;</span><span>Code Aur Class<small>AKTU Exam Notes</small></span></a>
+  <span class="sp"></span>
+  <a class="nl" href="#notes">Notes</a>
+  <a class="nl" href="#mynotes">My Notes</a>
+  <a class="nl" href="#faq">FAQ</a>
+  <span id="authArea"></span>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">AKTU • SEMESTER 7 • EXAM-READY NOTES</span>
+    <h1>AKTU notes built<br><span class="grad">for writing full answers.</span></h1>
+    <p>Detailed, unit-wise notes in simple English — definitions, working, examples, advantages, limitations and conclusions, with labelled diagrams. Read the <b>first 4 pages of every unit free</b>, then log in, pay via UPI, and download the complete PDF from your account instantly.</p>
+    <div class="chips">
+      <span class="chip">₹15 per unit</span>
+      <span class="chip">All 5 units ₹75</span>
+      <span class="chip hot" id="countdown">Project Management exam: 7 January 2027</span>
+    </div>
+    <div class="row">
+      <a class="btn" href="#notes">Browse notes</a>
+      <a class="btn ghost" href="https://www.youtube.com/@codeaurclass" target="_blank" rel="noopener">Watch lectures on YouTube</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>118</b><span>pages of notes</span></div>
+      <div class="stat"><b>5 units</b><span>complete subject</span></div>
+      <div class="stat"><b>4 pages</b><span>free preview per unit</span></div>
+      <div class="stat"><b>₹15</b><span>per unit, student price</span></div>
+    </div>
+  </div>
+
+  <section id="notes">
+    <h2>Project Management (BOE070)</h2>
+    <p class="sub">Semester 7 • Exam 7 January 2027, 9:30 AM – 12:30 PM • Every topic: definition, detailed explanation, example, advantages, limitations, conclusion — ready for 2–3 page AKTU answers. ★ IMPORTANT = repeated in past papers.</p>
+    <div class="grid" id="unitGrid"></div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <p class="sub">Four simple steps. No waiting for manual approval.</p>
+    <div class="steps">
+      <div class="step"><b class="n">1. PREVIEW FREE</b><p>Read the first 4 pages of every unit at no cost and judge the quality yourself.</p></div>
+      <div class="step"><b class="n">2. LOG IN</b><p>Create your account with your mobile number and a password. Your notes stay saved in your account.</p></div>
+      <div class="step"><b class="n">3. PAY VIA UPI</b><p>Pay ₹15 per unit or ₹75 for all 5 units to our UPI ID, then upload the payment screenshot and enter the reference number.</p></div>
+      <div class="step"><b class="n">4. DOWNLOAD</b><p>The screenshot and reference are checked automatically and the full PDF unlocks in My Notes immediately.</p></div>
+    </div>
+  </section>
+
+  <section id="mynotes">
+    <h2>My Notes</h2>
+    <p class="sub" id="myNotesSub">Log in to see the notes you have purchased.</p>
+    <div class="grid" id="myGrid"></div>
+  </section>
+
+  <section>
+    <h2>Coming soon</h2>
+    <p class="sub">More subjects are being prepared in the same detailed format.</p>
+    <div class="grid">
+      <div class="card"><span class="tag">COMING SOON</span><h3>Artificial Intelligence (BCS701)</h3><p>Unit-wise detailed notes in simple English with diagrams and past-paper importance marking.</p></div>
+      <div class="card"><span class="tag">COMING SOON</span><h3>Cloud Computing (BCS071)</h3><p>Unit-wise detailed notes in simple English with diagrams and past-paper importance marking.</p></div>
+      <div class="card"><span class="tag">COMING SOON</span><h3>Design &amp; Analysis of Algorithms (BCS503)</h3><p>Unit-wise detailed notes in simple English with diagrams and past-paper importance marking.</p></div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <h2>Frequently asked questions</h2>
+    <p class="sub">Everything students usually ask before buying.</p>
+    <details><summary>How do I get my notes after payment?</summary><p>Log in, choose a unit, pay to the UPI ID shown, upload the payment screenshot and enter the 12-digit reference (UTR) number. The check is automatic and the PDF unlocks in My Notes right away.</p></details>
+    <details><summary>What should the payment screenshot show?</summary><p>The screenshot must clearly show the paid amount (₹15 or ₹75), the success status and the reference number. Cropped or edited screenshots are rejected.</p></details>
+    <details><summary>Can I read before buying?</summary><p>Yes. The first 4 pages of every unit are free to read on this page.</p></details>
+    <details><summary>I paid but verification failed. What now?</summary><p>Check that the amount and reference number match your screenshot and try again. If it still fails, email us at <a href="mailto:moviesmod1123@gmail.com">moviesmod1123@gmail.com</a> with your screenshot and reference number, or message our Telegram bot <a href="https://t.me/codeaurclass_bot" target="_blank" rel="noopener">@codeaurclass_bot</a>.</p></details>
+    <details><summary>Where are the video lectures?</summary><p>Free lectures are on our YouTube channel <a href="https://www.youtube.com/@codeaurclass" target="_blank" rel="noopener">Code Aur Class</a> and updates are posted on Telegram <a href="https://t.me/codeaurclass" target="_blank" rel="noopener">@codeaurclass</a>.</p></details>
+  </section>
+</div>
+
+<footer><div class="wrap">
+  <div class="row">
+    <b style="color:var(--txt)">Code Aur Class</b>
+    <a href="https://t.me/codeaurclass" target="_blank" rel="noopener">Telegram Channel</a>
+    <a href="https://t.me/codeaurclass_bot" target="_blank" rel="noopener">Telegram Bot</a>
+    <a href="https://www.youtube.com/@codeaurclass" target="_blank" rel="noopener">YouTube</a>
+    <a href="mailto:moviesmod1123@gmail.com">moviesmod1123@gmail.com</a>
+  </div>
+  <p style="margin-top:12px">Detailed handwritten-style notes for AKTU students. For questions or payment help, email us or message the Telegram bot.</p>
+</div></footer>
+
+<!-- Auth modal -->
+<div class="modal" id="authModal"><div class="sheet">
+  <button class="x" data-close>&times;</button>
+  <h2 id="authTitle">Log in</h2>
+  <p class="sub" style="margin:4px 0 0">Your purchased notes are saved in your account.</p>
+  <div class="tabs">
+    <button id="tabLogin" class="on">Log in</button>
+    <button id="tabRegister">Create account</button>
+  </div>
+  <label>Mobile number</label>
+  <input type="tel" id="authMobile" maxlength="10" inputmode="numeric" placeholder="10-digit mobile number" autocomplete="tel">
+  <label>Password</label>
+  <input type="password" id="authPass" placeholder="Your password" autocomplete="current-password">
+  <div class="msg" id="authMsg"></div>
+  <button class="btn" id="authBtn" style="width:100%;margin-top:18px">Log in</button>
+  <p style="color:var(--mut);font-size:13.5px;margin-top:12px">Forgot your password? Email <a href="mailto:moviesmod1123@gmail.com">moviesmod1123@gmail.com</a> from your registered details and we will help you reset it.</p>
+</div></div>
+
+<!-- Preview modal -->
+<div class="modal" id="previewModal"><div class="sheet wide">
+  <button class="x" data-close>&times;</button>
+  <h2 id="previewTitle">Preview</h2>
+  <p class="sub" style="margin:4px 0 0">First 4 pages free. The complete unit unlocks after payment.</p>
+  <div class="pages" id="previewPages"></div>
+  <div class="row" style="margin-top:18px"><button class="btn" id="previewBuy">Buy this unit — ₹15</button></div>
+</div></div>
+
+<!-- Checkout modal -->
+<div class="modal" id="checkoutModal"><div class="sheet">
+  <button class="x" data-close>&times;</button>
+  <h2>Complete payment</h2>
+  <p class="sub" style="margin:4px 0 0" id="checkoutItem"></p>
+  <label>Step 1 — Pay <span id="checkoutAmount"></span> to this UPI ID</label>
+  <div class="upibox">
+    <div class="id">7905257010r@slc</div>
+    <div class="row" style="justify-content:center;margin-top:12px">
+      <button class="btn small ghost" id="copyUpi">Copy UPI ID</button>
+      <a class="btn small" id="upiAppLink" href="#">Pay via UPI app</a>
+    </div>
+  </div>
+  <label>Step 2 — Upload payment screenshot</label>
+  <input type="file" id="shotFile" accept="image/*">
+  <p style="color:var(--mut);font-size:13.5px;margin-top:6px">The screenshot must clearly show the amount, success status and reference number.</p>
+  <label>Step 3 — Enter reference (UTR) number</label>
+  <input type="text" id="refInput" maxlength="12" inputmode="numeric" placeholder="12-digit reference number">
+  <div class="msg" id="checkoutMsg"></div>
+  <button class="btn" id="verifyBtn" style="width:100%;margin-top:18px">Verify payment &amp; unlock notes</button>
+  <p style="color:var(--mut);font-size:13.5px;margin-top:12px">Verification is automatic. The same reference number or screenshot cannot be used twice.</p>
+</div></div>
+
+<div id="toast"></div>
+<script>
+"use strict";
+const UPI_ID="7905257010r@slc";
+const UNITS=[
+ {n:1,title:"Introduction and Project Planning",pages:24,desc:"Project and its characteristics, project management, PMBOK knowledge areas, project manager, feasibility study, SWOT analysis and team formation."},
+ {n:2,title:"Selection, Scheduling, PERT-CPM",pages:23,desc:"Project selection methods, scheduling, network diagrams, PERT and CPM, critical path, float, expected time and probability."},
+ {n:3,title:"Procurement and Quality",pages:28,desc:"Procurement management, contracts and vendors, quality planning, quality assurance and quality control tools."},
+ {n:4,title:"Project Control",pages:22,desc:"Monitoring and control, earned value management, cost and schedule variance, reporting and corrective action."},
+ {n:5,title:"Site, Finance and International Projects",pages:21,desc:"Site selection, project finance, risk management, and managing international and global projects."}
+];
+const $=id=>document.getElementById(id);
+const store={
+ get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+ set(k,v){localStorage.setItem(k,JSON.stringify(v))}
+};
+let dataPromise=null;
+function loadData(){
+ if(window.PREVIEWS) return Promise.resolve();
+ if(!dataPromise) dataPromise=new Promise((res,rej)=>{
+   const s=document.createElement("script");s.src="data.js";
+   s.onload=res;s.onerror=()=>rej(new Error("Could not load notes data. Check your connection and try again."));
+   document.head.appendChild(s);
+ });
+ return dataPromise;
+}
+function toast(t){const el=$("toast");el.textContent=t;el.style.display="block";setTimeout(()=>el.style.display="none",3400)}
+function openModal(id){$(id).classList.add("open")}
+function closeModals(){document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"))}
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeModals);
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeModals()}));
+
+/* countdown */
+(function(){
+ const exam=new Date("2027-01-07T09:30:00+05:30"),now=new Date();
+ const days=Math.ceil((exam-now)/86400000);
+ if(days>0)$("countdown").textContent="Project Management exam in "+days+" day"+(days===1?"":"s")+" — 7 January 2027";
+})();
+
+/* auth */
+let authMode="login",pendingItem=null;
+function session(){return store.get("cac_session",null)}
+function users(){return store.get("cac_users",{})}
+async function hashPw(pw){
+ try{
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("cac:"+pw));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+ }catch(e){let h=0;for(const c of pw)h=(h*31+c.charCodeAt(0))>>>0;return "f"+h}
+}
+function setAuthMode(m){
+ authMode=m;
+ $("tabLogin").classList.toggle("on",m==="login");
+ $("tabRegister").classList.toggle("on",m==="register");
+ $("authTitle").textContent=m==="login"?"Log in":"Create account";
+ $("authBtn").textContent=m==="login"?"Log in":"Create account";
+ showMsg("authMsg","");
+}
+$("tabLogin").onclick=()=>setAuthMode("login");
+$("tabRegister").onclick=()=>setAuthMode("register");
+function showMsg(id,text,kind){const el=$(id);el.textContent=text;el.className="msg"+(text?" "+(kind||"err"):"")}
+$("authBtn").onclick=async()=>{
+ const mobile=$("authMobile").value.trim(),pw=$("authPass").value;
+ if(!/^[6-9]\d{9}$/.test(mobile))return showMsg("authMsg","Enter a valid 10-digit mobile number.");
+ if(pw.length<6)return showMsg("authMsg","Password must be at least 6 characters.");
+ const all=users(),h=await hashPw(pw);
+ if(authMode==="register"){
+   if(all[mobile])return showMsg("authMsg","An account with this mobile number already exists. Please log in.");
+   all[mobile]={hash:h,purchases:[],orders:[]};store.set("cac_users",all);
+ }else{
+   if(!all[mobile]||all[mobile].hash!==h)return showMsg("authMsg","Mobile number or password is incorrect.");
+ }
+ store.set("cac_session",mobile);
+ closeModals();renderAuth();renderUnits();renderMy();
+ toast(authMode==="register"?"Account created. Welcome!":"Welcome back!");
+ if(pendingItem){const it=pendingItem;pendingItem=null;startCheckout(it)}
+};
+function logout(){localStorage.removeItem("cac_session");renderAuth();renderUnits();renderMy();toast("Logged out.")}
+function renderAuth(){
+ const m=session();
+ $("authArea").innerHTML=m
+  ?'<span style="font-weight:700;margin-right:8px">'+m+'</span><button class="btn small ghost" id="logoutBtn">Log out</button>'
+  :'<button class="btn small" id="loginBtn">Log in</button>';
+ const lb=$("loginBtn");if(lb)lb.onclick=()=>{setAuthMode("login");openModal("authModal")};
+ const ob=$("logoutBtn");if(ob)ob.onclick=logout;
+}
+function myPurchases(){const m=session();if(!m)return[];const u=users()[m];return u?u.purchases:[]}
+
+/* units */
+function renderUnits(){
+ const owned=myPurchases();
+ let html=UNITS.map(u=>{
+  const has=owned.includes(u.n);
+  return '<div class="card"><span class="tag">UNIT '+u.n+' • '+u.pages+' PAGES</span>'+
+   '<h3>'+u.title+'</h3><p>'+u.desc+'</p>'+
+   (has?'<span class="owned">✓ In your account</span>'
+       :'<div class="price">₹15</div>')+
+   '<div class="row"><button class="btn small ghost" data-preview="'+u.n+'">Read 4 free pages</button>'+
+   (has?'<button class="btn small" data-download="'+u.n+'">Download PDF</button>'
+       :'<button class="btn small" data-buy="'+u.n+'">Buy unit</button>')+
+   '</div></div>';
+ }).join("");
+ const allOwned=UNITS.every(u=>owned.includes(u.n));
+ html+='<div class="card bundle"><span class="tag">BEST VALUE • ALL 5 UNITS • 118 PAGES</span>'+
+  '<h3>Complete Project Management Notes</h3><p>All five units together — the full subject, ready for the 7 January exam.</p>'+
+  (allOwned?'<span class="owned">✓ Complete set in your account</span>'
+           :'<div class="price">₹75 <s>5 units × ₹15</s></div>')+
+  '<div class="row">'+(allOwned
+     ?'<button class="btn small" data-download="all">Download all PDFs</button>'
+     :'<button class="btn small" data-buy="all">Buy all 5 units — ₹75</button>')+
+  '</div></div>';
+ $("unitGrid").innerHTML=html;
+ bindCardButtons($("unitGrid"));
+}
+function renderMy(){
+ const m=session(),owned=myPurchases();
+ if(!m){$("myNotesSub").textContent="Log in to see the notes you have purchased.";$("myGrid").innerHTML="";return}
+ if(!owned.length){$("myNotesSub").textContent="You have not purchased any notes yet. Your downloads will appear here after payment.";$("myGrid").innerHTML="";return}
+ $("myNotesSub").textContent="Your purchased notes — download anytime from this account.";
+ $("myGrid").innerHTML=UNITS.filter(u=>owned.includes(u.n)).map(u=>
+  '<div class="card"><span class="tag">UNIT '+u.n+' • '+u.pages+' PAGES</span><h3>'+u.title+'</h3>'+
+  '<p>Complete unit PDF, ready to download.</p>'+
+  '<div class="row"><button class="btn small" data-download="'+u.n+'">Download PDF</button></div></div>'
+ ).join("");
+ bindCardButtons($("myGrid"));
+}
+function bindCardButtons(root){
+ root.querySelectorAll("[data-preview]").forEach(b=>b.onclick=()=>showPreview(+b.dataset.preview));
+ root.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>startCheckout(b.dataset.buy==="all"?"all":+b.dataset.buy));
+ root.querySelectorAll("[data-download]").forEach(b=>b.onclick=()=>downloadNotes(b.dataset.download));
+}
+
+/* preview */
+let previewUnit=null;
+async function showPreview(n){
+ previewUnit=n;
+ const u=UNITS[n-1];
+ $("previewTitle").textContent="Unit "+n+" — "+u.title;
+ $("previewPages").innerHTML='<p style="color:var(--mut)">Loading preview…</p>';
+ $("previewBuy").textContent=myPurchases().includes(n)?"Download this unit":"Buy this unit — ₹15";
+ openModal("previewModal");
+ try{
+  await loadData();
+  $("previewPages").innerHTML=window.PREVIEWS[String(n)].map((src,i)=>'<img alt="Unit '+n+' preview page '+(i+1)+'" src="'+src+'">').join("");
+ }catch(e){$("previewPages").innerHTML='<p style="color:var(--bad)">'+e.message+'</p>'}
+}
+$("previewBuy").onclick=()=>{
+ closeModals();
+ if(myPurchases().includes(previewUnit))downloadNotes(String(previewUnit));
+ else startCheckout(previewUnit);
+};
+
+/* checkout */
+let checkoutItem=null;
+function itemAmount(item){return item==="all"?75:15}
+function itemLabel(item){return item==="all"?"All 5 units — Complete Project Management Notes (118 pages)":"Unit "+item+" — "+UNITS[item-1].title}
+function startCheckout(item){
+ if(!session()){pendingItem=item;setAuthMode("register");openModal("authModal");toast("Create your account first — your notes will be saved in it.");return}
+ checkoutItem=item;
+ $("checkoutItem").textContent=itemLabel(item);
+ $("checkoutAmount").textContent="₹"+itemAmount(item);
+ $("upiAppLink").href="upi://pay?pa="+encodeURIComponent(UPI_ID)+"&pn="+encodeURIComponent("Code Aur Class")+"&am="+itemAmount(item)+"&cu=INR&tn="+encodeURIComponent("AKTU Notes "+(item==="all"?"All Units":"Unit "+item));
+ $("shotFile").value="";$("refInput").value="";showMsg("checkoutMsg","");
+ openModal("checkoutModal");
+}
+$("copyUpi").onclick=async()=>{
+ try{await navigator.clipboard.writeText(UPI_ID);toast("UPI ID copied: "+UPI_ID)}
+ catch(e){toast("UPI ID: "+UPI_ID)}
+};
+function loadOcr(){
+ if(window.Tesseract)return Promise.resolve();
+ return new Promise((res,rej)=>{
+  const s=document.createElement("script");
+  s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+  s.onload=res;s.onerror=()=>rej(new Error("ocr-load"));
+  document.head.appendChild(s);
+ });
+}
+$("verifyBtn").onclick=async()=>{
+ const btn=$("verifyBtn"),file=$("shotFile").files[0],ref=$("refInput").value.trim();
+ const amount=itemAmount(checkoutItem);
+ if(!file)return showMsg("checkoutMsg","Please upload your payment screenshot.");
+ if(!/^\d{12}$/.test(ref))return showMsg("checkoutMsg","Enter the correct 12-digit reference (UTR) number from your payment.");
+ const usedRefs=store.get("cac_used_refs",[]);
+ if(usedRefs.includes(ref))return showMsg("checkoutMsg","This reference number has already been used. Each payment can unlock notes only once.");
+ btn.disabled=true;btn.textContent="Checking screenshot…";
+ showMsg("checkoutMsg","Reading your screenshot and checking the amount and reference. Please wait…","info");
+ try{
+  await loadOcr();
+  const {data}=await Tesseract.recognize(file,"eng");
+  const text=(data.text||"").toLowerCase();
+  const digits=text.replace(/[^0-9]/g,"");
+  const amountOk=new RegExp("(₹|rs\\.?|inr)?\\s*"+amount+"(\\.00)?\\b").test(text)||digits.includes(String(amount)+"00");
+  const refOk=digits.includes(ref);
+  const successOk=/(success|successful|paid|completed|payment done|transaction successful)/.test(text);
+  if(!amountOk)throw new Error("The screenshot does not clearly show a payment of ₹"+amount+". Upload the full screenshot showing the amount, success status and reference number.");
+  if(!refOk&&!successOk)throw new Error("The reference number or success status could not be read from the screenshot. Upload a clear, full screenshot and check the reference number.");
+  /* success: unlock */
+  const m=session(),all=users(),u=all[m];
+  const units=checkoutItem==="all"?[1,2,3,4,5]:[checkoutItem];
+  units.forEach(n=>{if(!u.purchases.includes(n))u.purchases.push(n)});
+  u.orders.push({ref:ref,item:String(checkoutItem),amount:amount,at:new Date().toISOString()});
+  all[m]=u;store.set("cac_users",all);
+  usedRefs.push(ref);store.set("cac_used_refs",usedRefs);
+  closeModals();renderUnits();renderMy();
+  toast("Payment verified! Your notes are unlocked in My Notes.");
+  document.getElementById("mynotes").scrollIntoView({behavior:"smooth"});
+ }catch(e){
+  showMsg("checkoutMsg",(e&&e.message&&e.message!=="ocr-load")?e.message:
+   "Automatic check could not be completed. Please try again with a clear screenshot, or email moviesmod1123@gmail.com with your screenshot and reference number.");
+ }finally{btn.disabled=false;btn.textContent="Verify payment & unlock notes"}
+};
+
+/* download */
+async function downloadNotes(which){
+ const owned=myPurchases();
+ const list=which==="all"?owned:[+which];
+ if(!list.length||list.some(n=>!owned.includes(n))){toast("Please buy this unit first.");return}
+ toast("Preparing your PDF…");
+ try{
+  await loadData();
+  for(const n of list){
+   const b64=window.NOTES_DATA[String(n)].split("").reverse().join("");
+   const bin=atob(b64),bytes=new Uint8Array(bin.length);
+   for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+   const url=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"}));
+   const a=document.createElement("a");
+   a.href=url;a.download="Project-Management-Unit-"+n+"-Notes.pdf";
+   document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),4000);
+   await new Promise(r=>setTimeout(r,600));
+  }
+ }catch(e){toast(e.message||"Download failed. Please try again.")}
+}
+
+renderAuth();renderUnits();renderMy();
+</script>
+</body>
+</html>
