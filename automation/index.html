@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Bright Future Academy — School Automation Sample</title>
+<meta name="description" content="Sample school and coaching website with admission enquiry and WhatsApp automation flow." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#12263f; --navy2:#1b3a5f; --ink:#1c2b3a; --muted:#5b6b7c;
+    --teal:#0e7c6b; --green:#1faa55; --green-dark:#128c4a; --wa-bg:#e7f3ec;
+    --amber:#f2a93b; --bg:#f6f8fb; --card:#ffffff; --line:#e2e9f1;
+    --soft-blue:#eaf1f9; --soft-amber:#fdf3e1; --radius:18px;
+    --shadow:0 18px 44px rgba(18,38,63,.12);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  h1,h2,h3{font-family:"Sora","Manrope",sans-serif;color:var(--navy);line-height:1.15;margin:0}
+  p{margin:0}
+  a{color:inherit}
+  button,input,select{font:inherit}
+  button,[role="button"],select,input{min-height:44px}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  .sample-strip{background:var(--navy);color:#dbe7f5;font-size:.82rem;font-weight:600;text-align:center;padding:8px 16px}
+  .sample-strip strong{color:#fff}
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:18px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto;min-height:44px}
+  .brand-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(140deg,var(--navy2),var(--teal));display:grid;place-items:center;color:#fff;flex:none}
+  .brand-name{font-family:"Sora",sans-serif;font-weight:800;color:var(--navy);font-size:1.02rem;line-height:1.15}
+  .brand-sub{font-size:.72rem;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .nav-links{display:flex;gap:4px}
+  .nav-links a{text-decoration:none;font-weight:700;font-size:.92rem;color:var(--muted);padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+  .nav-links a:hover{color:var(--navy);background:var(--soft-blue)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:13px;padding:13px 22px;font-weight:800;font-size:.97rem;cursor:pointer;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-green{background:var(--green);color:#fff;box-shadow:0 10px 24px rgba(31,170,85,.32)}
+  .btn-green:hover{background:var(--green-dark)}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-navy:hover{background:var(--navy2)}
+  .btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:#c3d2e3}
+  .btn-sm{padding:10px 18px;font-size:.9rem}
+
+  /* Hero */
+  .hero{background:linear-gradient(180deg,#eef4fb 0%,var(--bg) 100%);overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:56px 0 64px}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.82rem;font-weight:800;color:var(--teal)}
+  .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(31,170,85,.18)}
+  .hero h1{font-size:clamp(2.1rem,5vw,3.35rem);font-weight:800;letter-spacing:-.02em;margin:18px 0 16px}
+  .hero h1 .accent{color:var(--teal)}
+  .hero-lead{font-size:1.08rem;color:var(--muted);max-width:34rem;font-weight:500}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 30px}
+  .hero-points{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:36rem}
+  .hero-point{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .hero-point b{display:block;font-family:"Sora",sans-serif;color:var(--navy);font-size:1.05rem}
+  .hero-point span{font-size:.82rem;color:var(--muted);font-weight:600}
+
+  .phone-zone{position:relative;justify-self:center;width:min(360px,100%)}
+  .phone{background:#fff;border-radius:34px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden}
+  .phone-bar{background:#075e54;color:#fff;padding:14px 18px;display:flex;align-items:center;gap:11px}
+  .avatar{width:38px;height:38px;border-radius:50%;background:#fff;color:#075e54;display:grid;place-items:center;font-family:"Sora",sans-serif;font-weight:800;flex:none}
+  .phone-bar b{display:block;font-size:.95rem;line-height:1.2}
+  .phone-bar span{font-size:.76rem;opacity:.85}
+  .chat{background:var(--wa-bg);padding:18px 16px 20px;display:flex;flex-direction:column;gap:10px;min-height:330px}
+  .bubble{max-width:86%;padding:10px 13px;border-radius:14px;font-size:.9rem;box-shadow:0 1px 2px rgba(18,38,63,.08)}
+  .bubble.in{background:#fff;border-bottom-left-radius:4px;align-self:flex-start}
+  .bubble.out{background:#d9f2c2;border-bottom-right-radius:4px;align-self:flex-end}
+  .bubble small{display:block;text-align:right;font-size:.68rem;color:#7a8a99;margin-top:4px}
+  .bubble .tick{color:#2f9be8;font-weight:800}
+  .chat-chip{align-self:center;background:#fff;border:1px dashed #b9d6c2;color:var(--teal);font-size:.74rem;font-weight:800;border-radius:999px;padding:5px 12px}
+  .float-card{position:absolute;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);padding:12px 15px;display:flex;gap:10px;align-items:center;font-size:.85rem;font-weight:700;color:var(--navy);max-width:230px}
+  .float-card small{display:block;color:var(--muted);font-weight:600;font-size:.76rem}
+  .float-1{left:-128px;top:-26px}
+  .float-2{right:-118px;bottom:-26px}
+  @media (min-width:961px) and (max-width:1180px){ .float-card{display:none} }
+  .float-ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none}
+  .ic-green{background:#e3f6ea;color:var(--green-dark)}
+  .ic-amber{background:var(--soft-amber);color:#b97a14}
+
+  section{padding:68px 0}
+  .sec-head{max-width:42rem;margin-bottom:36px}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .kicker{font-size:.8rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+  .sec-head h2{font-size:clamp(1.65rem,3.6vw,2.3rem);font-weight:800;letter-spacing:-.015em;margin-bottom:12px}
+  .sec-head p{color:var(--muted);font-weight:500;font-size:1.02rem}
+
+  /* Courses */
+  .course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .course{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:0}
+  .course.featured{border:2px solid var(--teal);box-shadow:var(--shadow);position:relative}
+  .course-tag{position:absolute;top:-13px;left:22px;background:var(--teal);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:5px 12px}
+  .course-icon{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;margin-bottom:16px}
+  .ci-blue{background:var(--soft-blue);color:var(--navy2)}
+  .ci-green{background:#e3f6ea;color:var(--green-dark)}
+  .ci-amber{background:var(--soft-amber);color:#b97a14}
+  .course h3{font-size:1.18rem;margin-bottom:4px}
+  .course .classes{font-weight:800;color:var(--teal);font-size:.88rem;margin-bottom:12px}
+  .course p{color:var(--muted);font-size:.94rem;font-weight:500;margin-bottom:16px}
+  .course ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px;font-size:.92rem;font-weight:600}
+  .course li{display:flex;gap:9px;align-items:flex-start}
+  .course li svg{flex:none;margin-top:3px;color:var(--green)}
+  .course-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:16px;display:flex;align-items:end;justify-content:space-between;gap:10px}
+  .fee b{font-family:"Sora",sans-serif;font-size:1.3rem;color:var(--navy)}
+  .fee span{display:block;font-size:.78rem;color:var(--muted);font-weight:700}
+  .timing{text-align:right;font-size:.85rem;font-weight:700;color:var(--navy)}
+  .timing span{display:block;font-size:.78rem;color:var(--muted);font-weight:600}
+  .course .btn{margin-top:16px;width:100%}
+
+  /* Fees table */
+  .fees{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .table-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:.95rem}
+  thead th{background:var(--navy);color:#fff;text-align:left;padding:15px 18px;font-family:"Sora",sans-serif;font-size:.86rem;letter-spacing:.02em}
+  tbody td{padding:15px 18px;border-top:1px solid var(--line);font-weight:600;vertical-align:top}
+  tbody tr:nth-child(even){background:#f8fafc}
+  td .sub{display:block;font-size:.8rem;color:var(--muted);font-weight:600}
+  .price{font-family:"Sora",sans-serif;color:var(--navy);white-space:nowrap}
+  .fees-note{margin-top:16px;color:var(--muted);font-size:.9rem;font-weight:600;display:flex;gap:9px;align-items:flex-start}
+  .fees-note svg{flex:none;margin-top:2px;color:var(--amber)}
+
+  /* Automation flow */
+  .flow-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .steps{display:grid;gap:12px}
+  .step{display:flex;gap:16px;text-align:left;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;align-items:flex-start;transition:border-color .15s ease,box-shadow .15s ease}
+  .step:hover{border-color:#c3d2e3}
+  .step.active{border-color:var(--teal);box-shadow:0 12px 28px rgba(14,124,107,.14)}
+  .step-num{width:40px;height:40px;border-radius:50%;background:var(--soft-blue);color:var(--navy2);font-family:"Sora",sans-serif;font-weight:800;display:grid;place-items:center;flex:none}
+  .step.active .step-num{background:var(--teal);color:#fff}
+  .step h3{font-size:1.02rem;margin-bottom:3px}
+  .step p{color:var(--muted);font-size:.9rem;font-weight:500}
+  .flow-preview{position:sticky;top:96px}
+  .preview-card{background:var(--navy);border-radius:22px;padding:26px;color:#dbe7f5;box-shadow:var(--shadow)}
+  .preview-card .pv-label{font-size:.76rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#8fd8c6;margin-bottom:10px}
+  .preview-card h3{color:#fff;font-size:1.3rem;margin-bottom:10px}
+  .preview-card>p{font-weight:500;font-size:.96rem;margin-bottom:18px}
+  .pv-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px;font-size:.9rem;white-space:pre-wrap;word-break:break-word}
+  .pv-box .pv-title{font-weight:800;color:#fff;display:block;margin-bottom:6px}
+  .api-note{margin-top:20px;background:var(--soft-amber);border:1px solid #f3ddae;border-radius:16px;padding:18px;display:flex;gap:13px}
+  .api-note svg{flex:none;color:#b97a14;margin-top:2px}
+  .api-note p{font-size:.92rem;font-weight:600;color:#6b4d10}
+  .api-note b{color:#543d0a}
+
+  /* Enquiry */
+  .enquiry{background:linear-gradient(180deg,#eef4fb,var(--bg));border-top:1px solid var(--line)}
+  .enquiry-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start}
+  .form-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:30px}
+  .form-card h3{font-size:1.3rem;margin-bottom:6px}
+  .form-card>p{color:var(--muted);font-weight:500;font-size:.94rem;margin-bottom:22px}
+  .field{margin-bottom:17px}
+  label{display:block;font-weight:800;font-size:.9rem;color:var(--navy);margin-bottom:7px}
+  input,select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:1rem;background:#fbfcfe;color:var(--ink)}
+  input:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(14,124,107,.14);background:#fff}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .hint{font-size:.8rem;color:var(--muted);font-weight:600;margin-top:6px}
+  .error{font-size:.83rem;color:#c0392b;font-weight:700;margin-top:6px;display:none}
+  .field.invalid input,.field.invalid select{border-color:#e07a6b}
+  .field.invalid .error{display:block}
+  .form-card .btn{width:100%;padding:15px;font-size:1.02rem}
+  .form-fineprint{font-size:.8rem;color:var(--muted);font-weight:600;text-align:center;margin-top:13px}
+
+  .msg-preview{position:sticky;top:96px}
+  .msg-card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+  .msg-head{background:#075e54;color:#fff;padding:14px 18px;font-weight:800;display:flex;align-items:center;gap:10px}
+  .msg-head small{display:block;font-weight:600;opacity:.85;font-size:.76rem}
+  .msg-body{background:var(--wa-bg);padding:18px}
+  .msg-bubble{background:#d9f2c2;border-radius:14px;border-bottom-right-radius:4px;padding:14px 16px;font-size:.93rem;white-space:pre-wrap;word-break:break-word;box-shadow:0 1px 2px rgba(18,38,63,.08)}
+  .msg-foot{padding:15px 18px;font-size:.85rem;color:var(--muted);font-weight:600}
+
+  /* Confirmation */
+  .confirm{display:none;background:#fff;border:2px solid var(--green);border-radius:22px;box-shadow:var(--shadow);padding:32px;text-align:center}
+  .confirm.show{display:block}
+  .confirm-ic{width:72px;height:72px;border-radius:50%;background:#e3f6ea;color:var(--green-dark);display:grid;place-items:center;margin:0 auto 18px}
+  .confirm h3{font-size:1.45rem;margin-bottom:8px}
+  .confirm>p{color:var(--muted);font-weight:500;max-width:30rem;margin:0 auto 20px}
+  .confirm-summary{text-align:left;background:#f8fafc;border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:18px;display:grid;gap:9px;font-size:.93rem}
+  .confirm-summary div{display:flex;justify-content:space-between;gap:16px}
+  .confirm-summary span{color:var(--muted);font-weight:700}
+  .confirm-summary b{color:var(--navy);text-align:right}
+  .confirm-msg{text-align:left;background:var(--wa-bg);border-radius:15px;padding:16px;margin-bottom:20px}
+  .confirm-msg .cm-label{font-size:.76rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+  .confirm-msg .msg-bubble{box-shadow:none}
+  .confirm-actions{display:flex;flex-wrap:wrap;gap:11px;justify-content:center}
+  .demo-tag{display:inline-block;background:var(--soft-amber);color:#8a5c0d;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:5px 12px;margin-bottom:14px}
+
+  /* FAQ */
+  .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .faq{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+  .faq h3{font-size:1rem;margin-bottom:7px}
+  .faq p{color:var(--muted);font-size:.92rem;font-weight:500}
+
+  footer{background:var(--navy);color:#c6d6e8;padding:44px 0 34px}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:flex-start}
+  footer .brand-name{color:#fff}
+  footer .brand-sub{color:#93a9c2}
+  .foot-note{max-width:34rem;font-size:.88rem;font-weight:500}
+  .foot-links{display:flex;flex-direction:column;gap:4px}
+  .foot-links a{text-decoration:none;font-weight:700;font-size:.92rem;padding:6px 0;min-height:36px;display:inline-flex;align-items:center}
+  .foot-links a:hover{color:#fff}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:30px;padding-top:18px;font-size:.82rem;font-weight:600;color:#93a9c2}
+
+  .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--navy);color:#fff;font-weight:700;font-size:.92rem;border-radius:13px;padding:13px 20px;box-shadow:var(--shadow);opacity:0;transition:transform .25s ease,opacity .25s ease;z-index:80;max-width:calc(100vw - 32px);text-align:center}
+  .toast.show{transform:translate(-50%,0);opacity:1}
+
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:44px;padding:42px 0 54px}
+    .course-grid{grid-template-columns:1fr}
+    .flow-grid,.enquiry-grid{grid-template-columns:1fr}
+    .flow-preview,.msg-preview{position:static}
+    .float-1{left:-6px}
+    .float-2{right:-6px}
+    .faq-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .nav-links{display:none}
+    section{padding:50px 0}
+    .hero-points{grid-template-columns:repeat(3,1fr);gap:9px}
+    .hero-point{padding:11px 12px}
+    .hero-point b{font-size:.95rem}
+    .hero-point span{font-size:.74rem}
+    .field-row{grid-template-columns:1fr}
+    .form-card,.confirm{padding:24px 20px}
+    .float-card{display:none}
+    /* Fees table becomes stacked cards */
+    thead{display:none}
+    table,tbody,tr,td{display:block;width:100%}
+    tbody tr{padding:14px 18px;border-top:1px solid var(--line)}
+    tbody tr:first-child{border-top:0}
+    tbody td{border-top:0;padding:3px 0}
+    tbody td::before{content:attr(data-label);display:block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}
+    tbody td:first-child{font-family:"Sora",sans-serif;color:var(--navy);font-size:1.02rem}
+    tbody td:first-child::before{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="sample-strip"><strong>Sample website</strong> — school name, fees and timings are placeholders, replaced with your school's real details.</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Bright Future Academy home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg>
+      </span>
+      <span>
+        <span class="brand-name">Bright Future Academy</span>
+        <span class="brand-sub" style="display:block">School &amp; Coaching</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#courses">Courses</a>
+      <a href="#fees">Fees &amp; Timings</a>
+      <a href="#automation">Automation</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-green btn-sm" href="#enquire">Enquire Now</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill"><span class="dot"></span> Admissions Open — Session 2027–28</span>
+        <h1>Strong concepts. Small batches. <span class="accent">Zero missed enquiries.</span></h1>
+        <p class="hero-lead">Classes 6 to 12 for Maths, Science and English — with a smart admission system that answers every parent on WhatsApp, saves every enquiry, and sends reminders on time.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-green" href="#enquire">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.38 4.63m0-21.79C5.5.0.16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9C23.93 5.34 18.6 0 12.04 0"/></svg>
+            Admission Enquiry
+          </a>
+          <a class="btn btn-ghost" href="#automation">See How Automation Works</a>
+        </div>
+        <div class="hero-points">
+          <div class="hero-point"><b>Classes 6–12</b><span>All boards covered</span></div>
+          <div class="hero-point"><b>Max 25</b><span>Students per batch</span></div>
+          <div class="hero-point"><b>Free demo</b><span>2 trial classes</span></div>
+        </div>
+      </div>
+
+      <div class="phone-zone" aria-hidden="true">
+        <div class="phone">
+          <div class="phone-bar">
+            <span class="avatar">B</span>
+            <span><b>Bright Future Academy</b><span>online · replies instantly</span></span>
+          </div>
+          <div class="chat">
+            <div class="bubble in">Hello! I want admission details for my son in Class 10.<small>10:24 AM</small></div>
+            <div class="bubble out">Namaste! Thank you for contacting Bright Future Academy. Class 10 Board Batch runs Mon–Sat, 4:00–7:00 PM. Fees are ₹1,500/month. Would you like to book 2 free demo classes?<small>10:24 AM <span class="tick">✓✓</span></small></div>
+            <div class="bubble in">Yes, please book from tomorrow.<small>10:25 AM</small></div>
+            <div class="bubble out">Done! Demo classes booked for tomorrow, 4:00 PM. Please bring the last report card. We will send a reminder before the class.<small>10:25 AM <span class="tick">✓✓</span></small></div>
+            <span class="chat-chip">Auto-reply · Lead saved · Reminder scheduled</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COURSES -->
+  <section id="courses">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Courses &amp; Classes</p>
+        <h2>Batches for every stage, Class 6 to 12</h2>
+        <p>Concept-first teaching, weekly tests and parent updates on WhatsApp — so progress is visible at home, not just in the classroom.</p>
+      </div>
+      <div class="course-grid">
+        <article class="course">
+          <div class="course-icon ci-blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <h3>Foundation Batch</h3>
+          <p class="classes">Classes 6–8</p>
+          <p>Strong basics in Maths, Science and English, with daily homework checking and handwriting practice.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Maths, Science, English, SST</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Weekly chapter tests</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Homework update to parents</li>
+          </ul>
+          <div class="course-foot">
+            <div class="fee"><b>₹1,000</b><span>per month</span></div>
+            <div class="timing">3:00–5:00 PM<span>Mon–Sat</span></div>
+          </div>
+          <a class="btn btn-ghost" href="#enquire" data-course="Foundation Batch (Classes 6–8)">Enquire for Foundation</a>
+        </article>
+
+        <article class="course featured">
+          <span class="course-tag">Most Enquired</span>
+          <div class="course-icon ci-green">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg>
+          </div>
+          <h3>Board Achiever Batch</h3>
+          <p class="classes">Classes 9–10</p>
+          <p>Complete board preparation with previous-year questions, answer-writing practice and monthly parent meetings.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Maths, Science, English, SST</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>10 years of board questions</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Test marks on WhatsApp</li>
+          </ul>
+          <div class="course-foot">
+            <div class="fee"><b>₹1,500</b><span>per month</span></div>
+            <div class="timing">4:00–7:00 PM<span>Mon–Sat</span></div>
+          </div>
+          <a class="btn btn-green" href="#enquire" data-course="Board Achiever Batch (Classes 9–10)">Enquire for Board Batch</a>
+        </article>
+
+        <article class="course">
+          <div class="course-icon ci-amber">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+          </div>
+          <h3>Senior Secondary</h3>
+          <p class="classes">Classes 11–12 · Science &amp; Commerce</p>
+          <p>Physics, Chemistry, Maths, Biology and Accounts with JEE / NEET foundation support for science students.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>PCM, PCB &amp; Commerce streams</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>JEE / NEET foundation modules</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Doubt sessions every Sunday</li>
+          </ul>
+          <div class="course-foot">
+            <div class="fee"><b>₹1,800+</b><span>per month · by stream</span></div>
+            <div class="timing">5:00–8:00 PM<span>Mon–Sat</span></div>
+          </div>
+          <a class="btn btn-ghost" href="#enquire" data-course="Senior Secondary (Classes 11–12)">Enquire for Class 11–12</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEES -->
+  <section id="fees" class="fees">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Fees &amp; Timings</p>
+        <h2>Clear fees. No hidden charges.</h2>
+        <p>Sample fee structure — your school's actual fees, timings and offers will be shown here.</p>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr><th>Batch</th><th>Classes</th><th>Timing</th><th>Monthly Fee</th><th>Includes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Foundation Batch</td>
+              <td data-label="Classes">6, 7, 8</td>
+              <td data-label="Timing">3:00–5:00 PM<span class="sub">Monday to Saturday</span></td>
+              <td data-label="Monthly Fee" class="price">₹1,000</td>
+              <td data-label="Includes">Notes, weekly tests, homework updates</td>
+            </tr>
+            <tr>
+              <td>Board Achiever Batch</td>
+              <td data-label="Classes">9, 10</td>
+              <td data-label="Timing">4:00–7:00 PM<span class="sub">Monday to Saturday</span></td>
+              <td data-label="Monthly Fee" class="price">₹1,500</td>
+              <td data-label="Includes">Board PYQs, test series, parent meetings</td>
+            </tr>
+            <tr>
+              <td>Senior Secondary — Science</td>
+              <td data-label="Classes">11, 12</td>
+              <td data-label="Timing">5:00–8:00 PM<span class="sub">Monday to Saturday</span></td>
+              <td data-label="Monthly Fee" class="price">₹2,000</td>
+              <td data-label="Includes">PCM/PCB, JEE–NEET foundation, doubt sessions</td>
+            </tr>
+            <tr>
+              <td>Senior Secondary — Commerce</td>
+              <td data-label="Classes">11, 12</td>
+              <td data-label="Timing">5:00–8:00 PM<span class="sub">Monday to Saturday</span></td>
+              <td data-label="Monthly Fee" class="price">₹1,800</td>
+              <td data-label="Includes">Accounts, Business Studies, Economics</td>
+            </tr>
+            <tr>
+              <td>Spoken English &amp; Computer</td>
+              <td data-label="Classes">All ages</td>
+              <td data-label="Timing">7:00–8:00 AM<span class="sub">Monday to Friday</span></td>
+              <td data-label="Monthly Fee" class="price">₹800</td>
+              <td data-label="Includes">Speaking practice, computer basics, certificate</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fees-note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        <span>2 free demo classes for every new student. Sibling discount and merit scholarship details are shared on WhatsApp after enquiry.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- AUTOMATION -->
+  <section id="automation">
+    <div class="wrap">
+      <div class="sec-head center">
+        <p class="kicker">WhatsApp Automation</p>
+        <h2>Every enquiry handled — even at 11 PM</h2>
+        <p>Tap each step to see exactly what happens, from the parent's first message to the reminder before the demo class.</p>
+      </div>
+      <div class="flow-grid">
+        <div class="steps" role="tablist" aria-label="Automation steps">
+          <button class="step active" role="tab" aria-selected="true" data-step="0">
+            <span class="step-num">1</span>
+            <span><h3>Parent sends an enquiry</h3><p>From the website form below, or directly on the school's WhatsApp number.</p></span>
+          </button>
+          <button class="step" role="tab" aria-selected="false" data-step="1">
+            <span class="step-num">2</span>
+            <span><h3>Instant WhatsApp reply</h3><p>Fees, timing and demo class details reach the parent within seconds — no waiting for office hours.</p></span>
+          </button>
+          <button class="step" role="tab" aria-selected="false" data-step="2">
+            <span class="step-num">3</span>
+            <span><h3>Lead saved automatically</h3><p>Parent name, class, phone and course are stored in one clean enquiry sheet. Nothing is lost.</p></span>
+          </button>
+          <button class="step" role="tab" aria-selected="false" data-step="3">
+            <span class="step-num">4</span>
+            <span><h3>Confirmation to the parent</h3><p>Demo class date, time and what to bring — confirmed on WhatsApp right away.</p></span>
+          </button>
+          <button class="step" role="tab" aria-selected="false" data-step="4">
+            <span class="step-num">5</span>
+            <span><h3>Reminder before the class</h3><p>A gentle reminder before the demo, plus fee, exam and PTM reminders for enrolled students.</p></span>
+          </button>
+        </div>
+        <div class="flow-preview">
+          <div class="preview-card">
+            <p class="pv-label" id="pvLabel">Step 1 of 5</p>
+            <h3 id="pvTitle">Parent sends an enquiry</h3>
+            <p id="pvText">A parent fills the short form on this website — name, student's class, phone number and course. One tap, and the enquiry is on its way.</p>
+            <div class="pv-box" id="pvBox"><span class="pv-title">What the school receives</span>New admission enquiry
+Parent: Rakesh Kumar
+Class: 10 · Course: Board Achiever Batch
+Phone: 98XXXXXXXX</div>
+          </div>
+          <div class="api-note">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <p><b>Honest note:</b> the website, enquiry form and ready-to-send WhatsApp message work from day one. Fully automatic replies and reminders (steps 2, 4 and 5) run on the <b>client's own WhatsApp Business API account</b> — the account stays in the school's name, and the provider's monthly charges are paid by the school directly. No passwords or OTPs are ever asked for.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENQUIRY -->
+  <section id="enquire" class="enquiry">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Admission Enquiry</p>
+        <h2>Try the enquiry form — live demo</h2>
+        <p>Fill the form and watch the ready WhatsApp message build itself. On submit, you will see the exact confirmation a parent receives.</p>
+      </div>
+      <div class="enquiry-grid">
+        <div>
+          <form class="form-card" id="enquiryForm" novalidate>
+            <h3>Book 2 free demo classes</h3>
+            <p>Takes less than a minute. The school replies on WhatsApp with fees, timing and demo details.</p>
+            <div class="field" id="fParent">
+              <label for="parentName">Parent's name</label>
+              <input id="parentName" name="parentName" type="text" autocomplete="name" placeholder="e.g. Rakesh Kumar" />
+              <p class="error">Please enter the parent's name.</p>
+            </div>
+            <div class="field-row">
+              <div class="field" id="fClass">
+                <label for="studentClass">Student's class</label>
+                <select id="studentClass" name="studentClass">
+                  <option value="">Select class</option>
+                  <option>Class 6</option><option>Class 7</option><option>Class 8</option>
+                  <option>Class 9</option><option>Class 10</option>
+                  <option>Class 11</option><option>Class 12</option>
+                </select>
+                <p class="error">Please select the student's class.</p>
+              </div>
+              <div class="field" id="fPhone">
+                <label for="phone">WhatsApp number</label>
+                <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="10-digit mobile number" />
+                <p class="error">Please enter a valid 10-digit mobile number.</p>
+              </div>
+            </div>
+            <div class="field" id="fCourse">
+              <label for="course">Course interested in</label>
+              <select id="course" name="course">
+                <option value="">Select a course</option>
+                <option>Foundation Batch (Classes 6–8)</option>
+                <option>Board Achiever Batch (Classes 9–10)</option>
+                <option>Senior Secondary (Classes 11–12)</option>
+                <option>Spoken English &amp; Computer</option>
+              </select>
+              <p class="error">Please select a course.</p>
+            </div>
+            <button class="btn btn-green" type="submit">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.38 4.63m0-21.79C5.5.0.16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9C23.93 5.34 18.6 0 12.04 0"/></svg>
+              Send Enquiry on WhatsApp
+            </button>
+            <p class="form-fineprint">Demo form — no data is sent or stored anywhere. In the live version, this opens WhatsApp with the message ready to send to the school's number.</p>
+          </form>
+
+          <div class="confirm" id="confirmBox" role="status" aria-live="polite">
+            <span class="demo-tag">Demo Confirmation</span>
+            <div class="confirm-ic">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <h3>Enquiry ready, <span id="cName">Parent</span>!</h3>
+            <p>Your WhatsApp message is prepared below. In the live website, one tap opens WhatsApp to the school's number with this exact message — and the lead is saved in the school's enquiry sheet.</p>
+            <div class="confirm-summary">
+              <div><span>Parent</span><b id="cParent">—</b></div>
+              <div><span>Student's class</span><b id="cClass">—</b></div>
+              <div><span>WhatsApp number</span><b id="cPhone">—</b></div>
+              <div><span>Course</span><b id="cCourse">—</b></div>
+              <div><span>Sends to</span><b>+91 XXXXX XXXXX (demo number)</b></div>
+            </div>
+            <div class="confirm-msg">
+              <p class="cm-label">Ready WhatsApp message</p>
+              <div class="msg-bubble" id="cMessage"></div>
+            </div>
+            <div class="confirm-actions">
+              <button class="btn btn-green" id="copyBtn" type="button">Copy WhatsApp Message</button>
+              <button class="btn btn-ghost" id="againBtn" type="button">Fill Another Enquiry</button>
+            </div>
+            <p class="form-fineprint" style="margin-top:16px">This is a demo confirmation. The school's real WhatsApp number replaces the demo number in the live version.</p>
+          </div>
+        </div>
+
+        <div class="msg-preview" aria-hidden="true">
+          <div class="msg-card">
+            <div class="msg-head">
+              <span class="avatar">B</span>
+              <span>Bright Future Academy<small>+91 XXXXX XXXXX · demo number</small></span>
+            </div>
+            <div class="msg-body">
+              <div class="msg-bubble" id="liveMessage"></div>
+            </div>
+            <p class="msg-foot">Live preview — this message updates as the parent types, and opens ready-to-send in WhatsApp on submit.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Common Questions</p>
+        <h2>Parents usually ask</h2>
+      </div>
+      <div class="faq-grid">
+        <div class="faq">
+          <h3>Are demo classes really free?</h3>
+          <p>Yes — every new student gets 2 free demo classes before admission, so parents can judge the teaching themselves.</p>
+        </div>
+        <div class="faq">
+          <h3>How will I know my child's progress?</h3>
+          <p>Weekly test marks, homework updates and monthly parent meetings. Important updates also come on WhatsApp.</p>
+        </div>
+        <div class="faq">
+          <h3>What is the batch size?</h3>
+          <p>Maximum 25 students per batch, so every child gets personal attention and doubt-clearing time.</p>
+        </div>
+        <div class="faq">
+          <h3>How do reminders work?</h3>
+          <p>Demo class, fee, exam and PTM reminders are sent on WhatsApp through the school's own WhatsApp Business API account, only to parents who have agreed to receive them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top" aria-label="Back to top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg>
+          </span>
+          <span>
+            <span class="brand-name">Bright Future Academy</span>
+            <span class="brand-sub" style="display:block">School &amp; Coaching</span>
+          </span>
+        </a>
+        <p class="foot-note" style="margin-top:16px">Sample website for demonstration. School name, address, fees, timings and phone number are placeholders and will be replaced with the client's real details. Automatic WhatsApp replies and reminders run on the client's own WhatsApp Business API account.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#courses">Courses &amp; Classes</a>
+        <a href="#fees">Fees &amp; Timings</a>
+        <a href="#automation">WhatsApp Automation</a>
+        <a href="#enquire">Admission Enquiry</a>
+      </nav>
+    </div>
+    <p class="foot-bottom">Bright Future Academy (sample) · Classes 6–12 · Demo website — no online payment or login</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Automation flow stepper ---------- */
+  var stepsData = [
+    {
+      title: "Parent sends an enquiry",
+      text: "A parent fills the short form on this website — name, student's class, phone number and course. One tap, and the enquiry is on its way.",
+      boxTitle: "What the school receives",
+      box: "New admission enquiry\nParent: Rakesh Kumar\nClass: 10 · Course: Board Achiever Batch\nPhone: 98XXXXXXXX"
+    },
+    {
+      title: "Instant WhatsApp reply",
+      text: "The parent gets fees, timing and demo class details within seconds — at 11 PM on a Sunday too. Fast replies are what turn enquiries into admissions.",
+      boxTitle: "Auto-reply to the parent",
+      box: "Namaste Rakesh ji! Class 10 Board Batch: Mon–Sat, 4:00–7:00 PM, ₹1,500/month. Your 2 free demo classes are ready to book — reply YES to confirm."
+    },
+    {
+      title: "Lead saved automatically",
+      text: "Every enquiry lands in one clean sheet with date and time. The school can see who enquired, for which class, and who still needs a follow-up call.",
+      boxTitle: "Enquiry sheet row",
+      box: "27 Dec · 10:24 AM\nRakesh Kumar · Class 10\nBoard Achiever Batch · 98XXXXXXXX\nStatus: Demo booked"
+    },
+    {
+      title: "Confirmation to the parent",
+      text: "Demo class date, time, address and what to bring — confirmed on WhatsApp immediately, so the parent never has to call and ask.",
+      boxTitle: "Confirmation message",
+      box: "Confirmed! Demo classes for Class 10 start tomorrow, 4:00 PM at Bright Future Academy. Please bring the last report card."
+    },
+    {
+      title: "Reminder before the class",
+      text: "A gentle reminder a few hours before the demo class reduces no-shows. The same system later sends fee, exam, homework and PTM reminders to enrolled parents.",
+      boxTitle: "Reminder message",
+      box: "Reminder: Today's demo class is at 4:00 PM. We look forward to meeting you at Bright Future Academy!"
+    }
+  ];
+  var stepBtns = document.querySelectorAll(".step");
+  var pvLabel = document.getElementById("pvLabel");
+  var pvTitle = document.getElementById("pvTitle");
+  var pvText = document.getElementById("pvText");
+  var pvBox = document.getElementById("pvBox");
+  function showStep(i){
+    stepBtns.forEach(function(b, idx){
+      b.classList.toggle("active", idx === i);
+      b.setAttribute("aria-selected", idx === i ? "true" : "false");
+    });
+    var d = stepsData[i];
+    pvLabel.textContent = "Step " + (i + 1) + " of 5";
+    pvTitle.textContent = d.title;
+    pvText.textContent = d.text;
+    pvBox.innerHTML = "";
+    var t = document.createElement("span");
+    t.className = "pv-title";
+    t.textContent = d.boxTitle;
+    pvBox.appendChild(t);
+    pvBox.appendChild(document.createTextNode(d.box));
+  }
+  stepBtns.forEach(function(b){
+    b.addEventListener("click", function(){ showStep(parseInt(b.getAttribute("data-step"), 10)); });
+  });
+
+  /* ---------- Enquiry form + live WhatsApp preview ---------- */
+  var form = document.getElementById("enquiryForm");
+  var confirmBox = document.getElementById("confirmBox");
+  var parentName = document.getElementById("parentName");
+  var studentClass = document.getElementById("studentClass");
+  var phone = document.getElementById("phone");
+  var course = document.getElementById("course");
+  var liveMessage = document.getElementById("liveMessage");
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+
+  function cleanPhone(v){
+    var digits = v.replace(/\D/g, "");
+    if (digits.length === 12 && digits.indexOf("91") === 0) digits = digits.slice(2);
+    if (digits.length === 11 && digits.charAt(0) === "0") digits = digits.slice(1);
+    return digits;
+  }
+  function buildMessage(){
+    var name = parentName.value.trim() || "________";
+    var cls = studentClass.value || "Class __";
+    var ph = cleanPhone(phone.value) || "__________";
+    var crs = course.value || "________";
+    return "Namaste, I am " + name + ".\n" +
+      "I want admission enquiry details for my child.\n\n" +
+      "Student's class: " + cls + "\n" +
+      "Course: " + crs + "\n" +
+      "My WhatsApp number: " + ph + "\n\n" +
+      "Please share fees, batch timing and free demo class details.";
+  }
+  function refreshPreview(){ liveMessage.textContent = buildMessage(); }
+  [parentName, studentClass, phone, course].forEach(function(el){
+    el.addEventListener("input", refreshPreview);
+    el.addEventListener("change", refreshPreview);
+  });
+  refreshPreview();
+
+  /* Course cards pre-select the course in the form */
+  document.querySelectorAll("[data-course]").forEach(function(a){
+    a.addEventListener("click", function(){
+      course.value = a.getAttribute("data-course");
+      refreshPreview();
+    });
+  });
+
+  function setInvalid(fieldId, bad){
+    document.getElementById(fieldId).classList.toggle("invalid", bad);
+    return !bad;
+  }
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3200);
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var ok = true;
+    ok = setInvalid("fParent", parentName.value.trim().length < 2) && ok;
+    ok = setInvalid("fClass", !studentClass.value) && ok;
+    ok = setInvalid("fPhone", !/^[6-9]\d{9}$/.test(cleanPhone(phone.value))) && ok;
+    ok = setInvalid("fCourse", !course.value) && ok;
+    if (!ok){
+      showToast("Please fill the highlighted fields correctly.");
+      var firstBad = form.querySelector(".field.invalid input, .field.invalid select");
+      if (firstBad) firstBad.focus();
+      return;
+    }
+    document.getElementById("cName").textContent = parentName.value.trim().split(" ")[0];
+    document.getElementById("cParent").textContent = parentName.value.trim();
+    document.getElementById("cClass").textContent = studentClass.value;
+    document.getElementById("cPhone").textContent = "+91 " + cleanPhone(phone.value);
+    document.getElementById("cCourse").textContent = course.value;
+    document.getElementById("cMessage").textContent = buildMessage();
+    form.style.display = "none";
+    confirmBox.classList.add("show");
+    confirmBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    showToast("Demo enquiry ready — WhatsApp message prepared.");
+  });
+
+  document.getElementById("againBtn").addEventListener("click", function(){
+    confirmBox.classList.remove("show");
+    form.reset();
+    ["fParent","fClass","fPhone","fCourse"].forEach(function(id){
+      document.getElementById(id).classList.remove("invalid");
+    });
+    refreshPreview();
+    form.style.display = "";
+    form.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var msg = document.getElementById("cMessage").textContent;
+    function done(){ showToast("WhatsApp message copied."); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(msg).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = msg;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch (err) { showToast("Copy not available — select the message text manually."); }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
