@@ -63,7 +63,7 @@ footer .row{gap:18px}
 .sheet.wide{max-width:760px}
 .x{position:absolute;top:12px;right:14px;background:none;border:0;color:var(--mut);font-size:24px;cursor:pointer}
 label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
-input[type=text],input[type=tel],input[type=password],input[type=file]{width:100%;background:#0a1128;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--txt);font-size:16px}
+input[type=text],input[type=file]{width:100%;background:#0a1128;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--txt);font-size:16px}
 .msg{border-radius:12px;padding:11px 14px;font-size:14.5px;margin-top:14px;display:none}
 .msg.err{display:block;background:#2a0f16;border:1px solid #7f1d2d;color:#fecdd3}
 .msg.ok{display:block;background:#06281c;border:1px solid #065f46;color:#a7f3d0}
@@ -87,14 +87,13 @@ input[type=text],input[type=tel],input[type=password],input[type=file]{width:100
   <a class="nl" href="#notes">Notes</a>
   <a class="nl" href="#mynotes">My Notes</a>
   <a class="nl" href="#faq">FAQ</a>
-  <span id="authArea"></span>
 </div></header>
 
 <div class="wrap">
   <div class="hero">
     <span class="pill">AKTU • SEMESTER 7 • EXAM-READY NOTES</span>
     <h1>AKTU notes built<br><span class="grad">for writing full answers.</span></h1>
-    <p>Detailed, unit-wise notes in simple English — definitions, working, examples, advantages, limitations and conclusions, with labelled diagrams. Read the <b>first 4 pages of every unit free</b>, then log in, pay via UPI, and download the complete PDF from your account instantly.</p>
+    <p>Detailed, unit-wise notes in simple English — definitions, working, examples, advantages, limitations and conclusions, with labelled diagrams. Read the <b>first 4 pages of every unit free</b>, then pay via UPI and download the complete PDF instantly — no login needed. <b>Each purchased unit can be downloaded only once, so save the file safely.</b></p>
     <div class="chips">
       <span class="chip">₹15 per unit</span>
       <span class="chip">All 5 units ₹75</span>
@@ -123,15 +122,15 @@ input[type=text],input[type=tel],input[type=password],input[type=file]{width:100
     <p class="sub">Four simple steps. No waiting for manual approval.</p>
     <div class="steps">
       <div class="step"><b class="n">1. PREVIEW FREE</b><p>Read the first 4 pages of every unit at no cost and judge the quality yourself.</p></div>
-      <div class="step"><b class="n">2. LOG IN</b><p>Create your account with your mobile number and a password. Your notes stay saved in your account.</p></div>
+      <div class="step"><b class="n">2. CHOOSE YOUR UNIT</b><p>Pick one unit for ₹15 or all 5 units together for ₹75. No account or login is needed.</p></div>
       <div class="step"><b class="n">3. PAY VIA UPI</b><p>Pay ₹15 per unit or ₹75 for all 5 units to our UPI ID, then upload the payment screenshot and enter the reference number.</p></div>
-      <div class="step"><b class="n">4. DOWNLOAD</b><p>The screenshot and reference are checked automatically and the full PDF unlocks in My Notes immediately.</p></div>
+      <div class="step"><b class="n">4. DOWNLOAD ONCE</b><p>The screenshot and reference are checked automatically and the full PDF unlocks immediately. Each unit can be downloaded only once — save the file safely.</p></div>
     </div>
   </section>
 
   <section id="mynotes">
     <h2>My Notes</h2>
-    <p class="sub" id="myNotesSub">Log in to see the notes you have purchased.</p>
+    <p class="sub" id="myNotesSub">Purchased notes appear here. Each unit can be downloaded only once.</p>
     <div class="grid" id="myGrid"></div>
   </section>
 
@@ -148,7 +147,7 @@ input[type=text],input[type=tel],input[type=password],input[type=file]{width:100
   <section id="faq" class="faq">
     <h2>Frequently asked questions</h2>
     <p class="sub">Everything students usually ask before buying.</p>
-    <details><summary>How do I get my notes after payment?</summary><p>Log in, choose a unit, pay to the UPI ID shown, upload the payment screenshot and enter the 12-digit reference (UTR) number. The check is automatic and the PDF unlocks in My Notes right away.</p></details>
+    <details><summary>How do I get my notes after payment?</summary><p>Choose a unit, pay to the UPI ID shown, upload the payment screenshot and enter the 12-digit reference (UTR) number. No login is needed — the check is automatic and the PDF unlocks right away. Each unit can be downloaded only once, so save the file safely.</p></details>
     <details><summary>What should the payment screenshot show?</summary><p>The screenshot must clearly show the paid amount (₹15 or ₹75), the success status and the reference number. Cropped or edited screenshots are rejected.</p></details>
     <details><summary>Can I read before buying?</summary><p>Yes. The first 4 pages of every unit are free to read on this page.</p></details>
     <details><summary>I paid but verification failed. What now?</summary><p>Check that the amount and reference number match your screenshot and try again. If it still fails, email us at <a href="mailto:moviesmod1123@gmail.com">moviesmod1123@gmail.com</a> with your screenshot and reference number, or message our Telegram bot <a href="https://t.me/codeaurclass_bot" target="_blank" rel="noopener">@codeaurclass_bot</a>.</p></details>
@@ -166,24 +165,6 @@ input[type=text],input[type=tel],input[type=password],input[type=file]{width:100
   </div>
   <p style="margin-top:12px">Detailed handwritten-style notes for AKTU students. For questions or payment help, email us or message the Telegram bot.</p>
 </div></footer>
-
-<!-- Auth modal -->
-<div class="modal" id="authModal"><div class="sheet">
-  <button class="x" data-close>&times;</button>
-  <h2 id="authTitle">Log in</h2>
-  <p class="sub" style="margin:4px 0 0">Your purchased notes are saved in your account.</p>
-  <div class="tabs">
-    <button id="tabLogin" class="on">Log in</button>
-    <button id="tabRegister">Create account</button>
-  </div>
-  <label>Mobile number</label>
-  <input type="tel" id="authMobile" maxlength="10" inputmode="numeric" placeholder="10-digit mobile number" autocomplete="tel">
-  <label>Password</label>
-  <input type="password" id="authPass" placeholder="Your password" autocomplete="current-password">
-  <div class="msg" id="authMsg"></div>
-  <button class="btn" id="authBtn" style="width:100%;margin-top:18px">Log in</button>
-  <p style="color:var(--mut);font-size:13.5px;margin-top:12px">Forgot your password? Email <a href="mailto:moviesmod1123@gmail.com">moviesmod1123@gmail.com</a> from your registered details and we will help you reset it.</p>
-</div></div>
 
 <!-- Preview modal -->
 <div class="modal" id="previewModal"><div class="sheet wide">
@@ -214,7 +195,7 @@ input[type=text],input[type=tel],input[type=password],input[type=file]{width:100
   <input type="text" id="refInput" maxlength="12" inputmode="numeric" placeholder="12-digit reference number">
   <div class="msg" id="checkoutMsg"></div>
   <button class="btn" id="verifyBtn" style="width:100%;margin-top:18px">Verify payment &amp; unlock notes</button>
-  <p style="color:var(--mut);font-size:13.5px;margin-top:12px">Verification is automatic. The same reference number or screenshot cannot be used twice.</p>
+  <p style="color:var(--mut);font-size:13.5px;margin-top:12px">Verification is automatic. The same reference number or screenshot cannot be used twice. <b style="color:var(--warn)">Each purchased unit can be downloaded only once — save the PDF safely after downloading.</b></p>
 </div></div>
 
 <div id="toast"></div>
@@ -256,53 +237,20 @@ document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if
  if(days>0)$("countdown").textContent="Project Management exam in "+days+" day"+(days===1?"":"s")+" — 7 January 2027";
 })();
 
-/* auth */
-let authMode="login",pendingItem=null;
-function session(){return store.get("cac_session",null)}
-function users(){return store.get("cac_users",{})}
-async function hashPw(pw){
- try{
-  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("cac:"+pw));
-  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
- }catch(e){let h=0;for(const c of pw)h=(h*31+c.charCodeAt(0))>>>0;return "f"+h}
-}
-function setAuthMode(m){
- authMode=m;
- $("tabLogin").classList.toggle("on",m==="login");
- $("tabRegister").classList.toggle("on",m==="register");
- $("authTitle").textContent=m==="login"?"Log in":"Create account";
- $("authBtn").textContent=m==="login"?"Log in":"Create account";
- showMsg("authMsg","");
-}
-$("tabLogin").onclick=()=>setAuthMode("login");
-$("tabRegister").onclick=()=>setAuthMode("register");
 function showMsg(id,text,kind){const el=$(id);el.textContent=text;el.className="msg"+(text?" "+(kind||"err"):"")}
-$("authBtn").onclick=async()=>{
- const mobile=$("authMobile").value.trim(),pw=$("authPass").value;
- if(!/^[6-9]\d{9}$/.test(mobile))return showMsg("authMsg","Enter a valid 10-digit mobile number.");
- if(pw.length<6)return showMsg("authMsg","Password must be at least 6 characters.");
- const all=users(),h=await hashPw(pw);
- if(authMode==="register"){
-   if(all[mobile])return showMsg("authMsg","An account with this mobile number already exists. Please log in.");
-   all[mobile]={hash:h,purchases:[],orders:[]};store.set("cac_users",all);
- }else{
-   if(!all[mobile]||all[mobile].hash!==h)return showMsg("authMsg","Mobile number or password is incorrect.");
- }
- store.set("cac_session",mobile);
- closeModals();renderAuth();renderUnits();renderMy();
- toast(authMode==="register"?"Account created. Welcome!":"Welcome back!");
- if(pendingItem){const it=pendingItem;pendingItem=null;startCheckout(it)}
-};
-function logout(){localStorage.removeItem("cac_session");renderAuth();renderUnits();renderMy();toast("Logged out.")}
-function renderAuth(){
- const m=session();
- $("authArea").innerHTML=m
-  ?'<span style="font-weight:700;margin-right:8px">'+m+'</span><button class="btn small ghost" id="logoutBtn">Log out</button>'
-  :'<button class="btn small" id="loginBtn">Log in</button>';
- const lb=$("loginBtn");if(lb)lb.onclick=()=>{setAuthMode("login");openModal("authModal")};
- const ob=$("logoutBtn");if(ob)ob.onclick=logout;
+/* purchases (no login, one-time download) */
+function myPurchases(){
+ const downloaded=new Set(store.get("cac_downloaded",[]));
+ const owned=new Set(store.get("cac_purchases",[]));
+ const old=store.get("cac_users",{});
+ Object.values(old).forEach(u=>{(u.purchases||[]).forEach(n=>owned.add(n))});
+ return [...owned].filter(n=>!downloaded.has(n)).sort();
 }
-function myPurchases(){const m=session();if(!m)return[];const u=users()[m];return u?u.purchases:[]}
+function markDownloaded(n){
+ const downloaded=new Set(store.get("cac_downloaded",[]));downloaded.add(n);
+ store.set("cac_downloaded",[...downloaded].sort());
+ store.set("cac_purchases",store.get("cac_purchases",[]).filter(x=>x!==n));
+}
 
 /* units */
 function renderUnits(){
@@ -311,34 +259,33 @@ function renderUnits(){
   const has=owned.includes(u.n);
   return '<div class="card"><span class="tag">UNIT '+u.n+' • '+u.pages+' PAGES</span>'+
    '<h3>'+u.title+'</h3><p>'+u.desc+'</p>'+
-   (has?'<span class="owned">✓ In your account</span>'
+   (has?'<span class="owned">✓ Purchased — one download available</span>'
        :'<div class="price">₹15</div>')+
    '<div class="row"><button class="btn small ghost" data-preview="'+u.n+'">Read 4 free pages</button>'+
-   (has?'<button class="btn small" data-download="'+u.n+'">Download PDF</button>'
+   (has?'<button class="btn small" data-download="'+u.n+'">Download PDF (once)</button>'
        :'<button class="btn small" data-buy="'+u.n+'">Buy unit</button>')+
    '</div></div>';
  }).join("");
  const allOwned=UNITS.every(u=>owned.includes(u.n));
  html+='<div class="card bundle"><span class="tag">BEST VALUE • ALL 5 UNITS • 118 PAGES</span>'+
   '<h3>Complete Project Management Notes</h3><p>All five units together — the full subject, ready for the 7 January exam.</p>'+
-  (allOwned?'<span class="owned">✓ Complete set in your account</span>'
+  (allOwned?'<span class="owned">✓ Complete set purchased</span>'
            :'<div class="price">₹75 <s>5 units × ₹15</s></div>')+
   '<div class="row">'+(allOwned
-     ?'<button class="btn small" data-download="all">Download all PDFs</button>'
+     ?'<button class="btn small" data-download="all">Download all PDFs (once)</button>'
      :'<button class="btn small" data-buy="all">Buy all 5 units — ₹75</button>')+
   '</div></div>';
  $("unitGrid").innerHTML=html;
  bindCardButtons($("unitGrid"));
 }
 function renderMy(){
- const m=session(),owned=myPurchases();
- if(!m){$("myNotesSub").textContent="Log in to see the notes you have purchased.";$("myGrid").innerHTML="";return}
- if(!owned.length){$("myNotesSub").textContent="You have not purchased any notes yet. Your downloads will appear here after payment.";$("myGrid").innerHTML="";return}
- $("myNotesSub").textContent="Your purchased notes — download anytime from this account.";
+ const owned=myPurchases();
+ if(!owned.length){$("myNotesSub").textContent="No notes waiting to download. After payment, your notes will appear here — each unit can be downloaded only once, so save the PDF safely.";$("myGrid").innerHTML="";return}
+ $("myNotesSub").textContent="Your purchased notes — each unit can be downloaded only once. Save the PDF safely.";
  $("myGrid").innerHTML=UNITS.filter(u=>owned.includes(u.n)).map(u=>
   '<div class="card"><span class="tag">UNIT '+u.n+' • '+u.pages+' PAGES</span><h3>'+u.title+'</h3>'+
-  '<p>Complete unit PDF, ready to download.</p>'+
-  '<div class="row"><button class="btn small" data-download="'+u.n+'">Download PDF</button></div></div>'
+  '<p>Complete unit PDF. One download only — after downloading, this unit will be removed from here.</p>'+
+  '<div class="row"><button class="btn small" data-download="'+u.n+'">Download PDF (once)</button></div></div>'
  ).join("");
  bindCardButtons($("myGrid"));
 }
@@ -373,7 +320,6 @@ let checkoutItem=null;
 function itemAmount(item){return item==="all"?75:15}
 function itemLabel(item){return item==="all"?"All 5 units — Complete Project Management Notes (118 pages)":"Unit "+item+" — "+UNITS[item-1].title}
 function startCheckout(item){
- if(!session()){pendingItem=item;setAuthMode("register");openModal("authModal");toast("Create your account first — your notes will be saved in it.");return}
  checkoutItem=item;
  $("checkoutItem").textContent=itemLabel(item);
  $("checkoutAmount").textContent="₹"+itemAmount(item);
@@ -414,14 +360,13 @@ $("verifyBtn").onclick=async()=>{
   if(!amountOk)throw new Error("The screenshot does not clearly show a payment of ₹"+amount+". Upload the full screenshot showing the amount, success status and reference number.");
   if(!refOk&&!successOk)throw new Error("The reference number or success status could not be read from the screenshot. Upload a clear, full screenshot and check the reference number.");
   /* success: unlock */
-  const m=session(),all=users(),u=all[m];
   const units=checkoutItem==="all"?[1,2,3,4,5]:[checkoutItem];
-  units.forEach(n=>{if(!u.purchases.includes(n))u.purchases.push(n)});
-  u.orders.push({ref:ref,item:String(checkoutItem),amount:amount,at:new Date().toISOString()});
-  all[m]=u;store.set("cac_users",all);
+  const owned=new Set(myPurchases());units.forEach(n=>owned.add(n));
+  store.set("cac_purchases",[...owned].sort());
+  const orders=store.get("cac_orders",[]);orders.push({ref:ref,item:String(checkoutItem),amount:amount,at:new Date().toISOString()});store.set("cac_orders",orders);
   usedRefs.push(ref);store.set("cac_used_refs",usedRefs);
   closeModals();renderUnits();renderMy();
-  toast("Payment verified! Your notes are unlocked in My Notes.");
+  toast("Payment verified! Download your notes below — one download per unit.");
   document.getElementById("mynotes").scrollIntoView({behavior:"smooth"});
  }catch(e){
   showMsg("checkoutMsg",(e&&e.message&&e.message!=="ocr-load")?e.message:
@@ -434,6 +379,7 @@ async function downloadNotes(which){
  const owned=myPurchases();
  const list=which==="all"?owned:[+which];
  if(!list.length||list.some(n=>!owned.includes(n))){toast("Please buy this unit first.");return}
+ if(!confirm("Each unit can be downloaded only ONCE. After this download it will be removed from this page. Make sure you save the PDF safely. Download now?"))return;
  toast("Preparing your PDF…");
  try{
   await loadData();
@@ -446,12 +392,15 @@ async function downloadNotes(which){
    a.href=url;a.download="Project-Management-Unit-"+n+"-Notes.pdf";
    document.body.appendChild(a);a.click();a.remove();
    setTimeout(()=>URL.revokeObjectURL(url),4000);
+   markDownloaded(n);
    await new Promise(r=>setTimeout(r,600));
   }
+  renderUnits();renderMy();
+  toast("Downloaded. Save the PDF safely — this download cannot be repeated.");
  }catch(e){toast(e.message||"Download failed. Please try again.")}
 }
 
-renderAuth();renderUnits();renderMy();
+renderUnits();renderMy();
 </script>
 </body>
 </html>
