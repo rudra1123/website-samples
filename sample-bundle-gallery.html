@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Samples by Rudra Pratap Singh</title>
+<meta name="description" content="Sample websites designed for local businesses — restaurants, cafes, hotels, halls, shops and services. Click any sample to view it live.">
+<meta property="og:title" content="Website Samples by Rudra Pratap Singh">
+<meta property="og:description" content="Premium sample websites for local businesses. Click any sample to view it live.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e0d0b; --panel:#1a1712; --panel2:#201b14;
+  --cream:#f3ead8; --cream-dim:#d8c9ab; --muted:#b8a888;
+  --gold:#d8b96a; --gold2:#e6bd6b; --line:rgba(216,185,106,.28);
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:
+  radial-gradient(720px 420px at 85% -5%,rgba(216,185,106,.14),transparent 60%),
+  radial-gradient(640px 420px at 5% 30%,rgba(90,110,70,.10),transparent 60%),
+  radial-gradient(700px 500px at 50% 110%,rgba(140,60,40,.08),transparent 60%)}
+header,main,footer{position:relative;z-index:1}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:26px 0 0;flex-wrap:wrap}
+.wordmark{font-family:var(--serif);font-size:1.55rem;font-weight:700;letter-spacing:.02em;color:var(--gold)}
+.wordmark small{display:block;font-family:var(--sans);font-size:.62rem;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.top-links{display:flex;gap:26px;font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.top-links a{color:var(--cream-dim);padding-bottom:4px;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+.top-links a:hover{color:var(--gold2);border-color:var(--gold)}
+.hero{padding:72px 0 10px;max-width:860px}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:.72rem;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.eyebrow::before{content:"";width:44px;height:1px;background:var(--gold)}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.9rem,7.2vw,5.4rem);line-height:1.04;margin:20px 0 18px}
+h1 em{font-style:italic;color:var(--gold2)}
+.hero p{font-size:1.05rem;color:var(--cream-dim);max-width:640px}
+.hero-meta{display:flex;gap:34px;flex-wrap:wrap;margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+.hero-meta div strong{display:block;font-family:var(--serif);font-size:2rem;font-weight:700;color:var(--gold2);line-height:1}
+.hero-meta div span{font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;padding:44px 0 8px}
+.filter-btn{appearance:none;background:transparent;border:1px solid var(--line);color:var(--cream-dim);
+  font-family:var(--sans);font-size:.8rem;font-weight:600;letter-spacing:.08em;
+  padding:11px 20px;border-radius:999px;cursor:pointer;transition:all .25s}
+.filter-btn:hover{border-color:var(--gold);color:var(--gold2)}
+.filter-btn.active{background:var(--gold);border-color:var(--gold);color:#171310}
+.filter-btn .n{opacity:.75;font-weight:500;margin-left:5px}
+.count-line{font-size:.85rem;color:var(--muted);padding:14px 0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:26px;padding:22px 0 80px}
+.card{display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid rgba(216,185,106,.16);border-radius:18px;overflow:hidden;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
+.card:hover{transform:translateY(-8px);border-color:rgba(216,185,106,.55);
+  box-shadow:0 26px 50px rgba(0,0,0,.5),0 0 0 1px rgba(216,185,106,.12)}
+.card.hidden{display:none}
+.card-visual{position:relative;height:168px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.card-visual::after{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 1px,transparent 1px 14px)}
+.v-restaurant{background:radial-gradient(420px 220px at 80% 0%,rgba(230,189,107,.35),transparent 60%),linear-gradient(135deg,#2b1c10,#171009 60%,#0f0c08)}
+.v-hotel{background:radial-gradient(420px 220px at 80% 0%,rgba(216,185,106,.30),transparent 60%),linear-gradient(135deg,#241d2e,#14101c 60%,#0d0b12)}
+.v-shop{background:radial-gradient(420px 220px at 80% 0%,rgba(140,180,120,.28),transparent 60%),linear-gradient(135deg,#14241a,#0e1710 60%,#0a100c)}
+.initial{font-family:var(--serif);font-size:6.2rem;font-weight:700;line-height:1;color:rgba(243,234,216,.92);
+  text-shadow:0 10px 34px rgba(0,0,0,.55);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.card:hover .initial{transform:scale(1.1) rotate(-2deg)}
+.initial em{font-style:italic;color:var(--gold2)}
+.ring{position:absolute;width:190px;height:190px;border:1px solid rgba(216,185,106,.35);border-radius:50%}
+.ring::after{content:"";position:absolute;inset:16px;border:1px dashed rgba(216,185,106,.25);border-radius:50%}
+.badge{position:absolute;top:14px;right:14px;z-index:2;background:var(--gold);color:#171310;
+  font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.cat-tag{position:absolute;left:16px;bottom:13px;z-index:2;font-size:.66rem;font-weight:700;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--gold2)}
+.card-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card-body h2{font-family:var(--serif);font-size:1.65rem;font-weight:700;line-height:1.15}
+.card-body p{font-size:.92rem;color:var(--cream-dim);flex:1}
+.view-link{display:inline-flex;align-items:center;gap:9px;margin-top:8px;font-size:.78rem;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--gold2)}
+.view-link .arrow{transition:transform .3s}
+.card:hover .view-link .arrow{transform:translateX(5px)}
+footer{border-top:1px solid var(--line);padding:52px 0 60px}
+.foot-grid{display:flex;justify-content:space-between;gap:34px;flex-wrap:wrap}
+footer h3{font-family:var(--serif);font-size:2rem;font-weight:600;line-height:1.2;max-width:460px}
+footer h3 em{font-style:italic;color:var(--gold2)}
+.foot-contact{display:flex;flex-direction:column;gap:12px;font-size:.95rem}
+.foot-contact a{color:var(--cream-dim);border-bottom:1px solid var(--line);padding-bottom:3px;width:fit-content;transition:color .25s,border-color .25s}
+.foot-contact a:hover{color:var(--gold2);border-color:var(--gold)}
+.foot-contact span{font-size:.68rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+.copyright{margin-top:44px;padding-top:22px;border-top:1px solid rgba(216,185,106,.14);
+  font-size:.82rem;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:640px){
+  .hero{padding:48px 0 4px}
+  .grid{grid-template-columns:1fr;gap:20px;padding-bottom:60px}
+  .top-links{gap:18px}
+  .hero-meta{gap:24px}
+  .filter-btn{padding:10px 16px;font-size:.76rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .card,.initial,.view-link .arrow{transition:none}
+  .card:hover{transform:none}
+  .card:hover .initial{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="wordmark" href="./">Rudra Pratap Singh<small>Website Designer</small></a>
+      <nav class="top-links" aria-label="Contact">
+        <a href="https://www.fiverr.com/dlrudra23">Fiverr</a>
+        <a href="mailto:rudraprataps7557@gmail.com">Email</a>
+      </nav>
+    </div>
+
+    <div class="hero">
+      <p class="eyebrow">Portfolio</p>
+      <h1>Website <em>Samples</em></h1>
+      <p>Sample websites designed for local businesses — restaurants, cafes, hotels, wedding halls, shops and services. Click any sample to view it live.</p>
+      <div class="hero-meta">
+        <div><strong>14</strong><span>Live Samples</span></div>
+        <div><strong>3</strong><span>Categories</span></div>
+        <div><strong>3D</strong><span>Premium Designs</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="filters" role="group" aria-label="Filter samples by category">
+      <button type="button" class="filter-btn active" data-filter="all">All<span class="n">14</span></button>
+      <button type="button" class="filter-btn" data-filter="restaurant">Restaurant &amp; Cafe<span class="n">7</span></button>
+      <button type="button" class="filter-btn" data-filter="hotel">Hotel &amp; Hall<span class="n">2</span></button>
+      <button type="button" class="filter-btn" data-filter="shop">Shop &amp; Services<span class="n">5</span></button>
+    </div>
+    <p class="count-line" id="count-line" aria-live="polite">Showing 14 of 14 samples</p>
+
+    <section class="grid" id="grid" aria-label="Website samples">
+
+      <a class="card reveal" href="the-myth/" data-cat="restaurant">
+        <div class="card-visual v-restaurant"><span class="ring" aria-hidden="true"></span><span class="initial">M<em>y</em></span><span class="badge">3D</span><span class="cat-tag">Restaurant &amp; Cafe</span></div>
+        <div class="card-body"><h2>The Myth Sky Lounge</h2><p>Egypt-theme rooftop lounge with 3D golden pyramid, party booking.</p><span class="view-link">View Live <span class="arrow" aria-hidden="true">&rarr;</span></span></div>
+      </a>
+
+      <a class="card reveal" href="mahadev-dhaba/" data-cat="restaurant">
+        <div class="card-visual v-restaurant"><span class="ring" aria-hidden="true"></span><span class="initial">M<em>d</em></span><span class="badge">3D</span><span class="cat-tag">Restaurant &amp; Cafe</span></div>
+        <div class="card-body"><h2>Mahadev Dhaba</h2><p>Family restaurant and marriage hall with 3D thali hero, menu and booking.</p><span class="view-link">View Live <span class="arrow" aria-hidden="true">&rarr;</span></span></div>
+      </a>
+
+      <a class="card reveal" href="green-candle/" data-cat="restaurant">
+        <div class="card-visual v-restaurant"><span class="ring" aria-hidden="true"></span><span class="initial">G<em>c</em></span><span class="badge">New</span><span class="cat-tag">Restaurant &amp; Cafe</span></div>
+        <div class="card-body"><h2>Caffé Green Candle</h2><p>Editorial black-and-gold cafe design with smooth scroll animation.</p><span class="view-link">View Live <span class="arrow" aria-hidden="true">&rarr;</span></span></div>
+      </a>
+
+      <a class="card reveal" href="gayatris-momo/" data-cat="restaurant">
+        <div class="card-visual v-restaurant"><span class="ring" aria-hidden="true"></span><span class="initial">G<em>m</em></span><span class="cat-tag">Restaurant &amp; Cafe</span></div>
+        <div class="card-body"><h2>Gayatri&#x27;s Momo House</h2><p>Momo outlet and franchise website with packages and enquiry form.</p><span class="view-link">View Live <span class="arrow" aria-hidden="true">&rarr;</span></span></div>
+      </a>
+
+      <a class="card reveal" href="gulmarg/" data-cat="restaurant">
+        <div class="card-visual v-restaurant"><span class="ring" aria-hidden="true"></span><span class="initial">G<em>u</em></span><span class="cat-tag">Restaurant &amp; Cafe</span></div>
+        <div class="card-body"><h2>Gulmarg Premium Cafe</h2><p>Mountain cafe with menu, QR ordering demo, radio and table booking.</p><span class="view-link">View Live <span class="arrow" aria-hidden="true">&rarr;</span></span></div>
+      </a>
+
+      <a class="card reveal" href="royalcafe/" data-cat="restaurant">
+        <div class="card-visual v-restaurant"><span class="ring" aria-hidden="true"></span><span class="initial">R<em>c</em></span><span class="cat-tag">Restaurant &amp; Cafe</span></div>
+        <div class="card-body"><h2>Royal Cafe Ballia</h2><p>Cafe and restaurant with menu and table booking.</p><span class="view-link">View Live <span class="arrow" aria-hidden="true">&rarr;</span></span></div>
+      </a>
+
+      <a class="card reveal" href="restaurant-premium.html" data-cat="restaurant">
+        <div class="card-visual v-restaurant"><span class="ring" aria-hidden="true"></span><span class="initial">P<em>r</em></span><span class="cat-tag">Restaurant &amp; Cafe</span></div>
+        <div class="card-body"><h2>Premium Restaurant</h2><p>Premium restaurant with menu and reservations.</p><span class="view-link">View Live <span class="arrow" aria-hidden="true">&rarr;</span></span></div>
+      </a>
+
+      <a class="card reveal" href="ballians/" data-cat="hotel">
+        <div class="card-visual v-hotel"><span class="ring" aria-hidden="true"></span><span class="initial">B<em>a</em></span><span class="cat-tag">Hotel &amp; Hall</span></div>
+        <div class="card-body"><h2>Hotel Ballian&#x27;s</h2><p>Hotel with rooms, banquet hall and rooftop dining.</p><span class="view-link">View Live <span class="arrow" aria-hidden="true">&rarr;</span></span></div>
+      </a>
+
+      <a class="card reveal" href="singhasan/" data-cat="hotel">
+        <div class="card-visual v-hotel"><span class="ring" aria-hidden="true"></span><span class="initial">S<em>i</em></span><span class="cat-tag">Hotel &amp; Hall</span></div>
+        <div class="card-body"><h2>Singhasan Marriage Hall</h2><p>Wedding hall with gallery and booking enquiry.</p><span class="view-link">View Live <span class="arrow" aria-hidden="true">&rarr;</span></span></div>
+      </a>
+
+      <a class="card reveal" href="camerahub/" data-cat="shop">
+        <div class="card-visual v-shop"><span class="ring" aria-hidden="true"></span><span class="initial">C<em>h</em></span><span class="cat-tag">Shop &amp; Services</span></div>
+        <div class="card-body"><h2>Camera Hub Ballia</h2><p>Camera and electronics store with products and EMI options.</p><span class="view-link">View Live <span class="arrow" aria-hidden="true">&rarr;</span></span></div>
+      </a>
+
+      <a class="card reveal" href="premium-clinic/" data-cat="shop">
+        <div class="card-visual v-shop"><span class="ring" aria-hidden="true"></span><span class="initial">P<em>c</em></span><span class="cat-tag">Shop &amp; Services</span></div>
+        <div class="card-body"><h2>Premium Clinic</h2><p>Clinic with services and appointments.</p><span class="view-link">View Live <span class="arrow" aria-hidden="true">&rarr;</span></span></div>
+      </a>
+
+      <a class="card reveal" href="salon-intermediate.html" data-cat="shop">
+        <div class="card-visual v-shop"><span class="ring" aria-hidden="true"></span><span class="initial">B<em>s</em></span><span class="cat-tag">Shop &amp; Services</span></div>
+        <div class="card-body"><h2>Basic Salon</h2><p>Salon with services and booking.</p><span class="view-link">View Live <span class="arrow" aria-hidden="true">&rarr;</span></span></div>
+      </a>
+
+      <a class="card reveal" href="coaching-animated.html" data-cat="shop">
+        <div class="card-visual v-shop"><span class="ring" aria-hidden="true"></span><span class="initial">S<em>c</em></span><span class="cat-tag">Shop &amp; Services</span></div>
+        <div class="card-body"><h2>Standard Coaching</h2><p>Animated coaching institute website.</p><span class="view-link">View Live <span class="arrow" aria-hidden="true">&rarr;</span></span></div>
+      </a>
+
+      <a class="card reveal" href="automation/" data-cat="shop">
+        <div class="card-visual v-shop"><span class="ring" aria-hidden="true"></span><span class="initial">S<em>a</em></span><span class="cat-tag">Shop &amp; Services</span></div>
+        <div class="card-body"><h2>School Automation</h2><p>School with admissions and WhatsApp automation demo.</p><span class="view-link">View Live <span class="arrow" aria-hidden="true">&rarr;</span></span></div>
+      </a>
+
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <h3>Like a design? Your business can have one <em>like this.</em></h3>
+      <div class="foot-contact">
+        <span>Work With Me</span>
+        <a href="https://www.fiverr.com/dlrudra23">fiverr.com/dlrudra23</a>
+        <a href="mailto:rudraprataps7557@gmail.com">rudraprataps7557@gmail.com</a>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>&copy; Rudra Pratap Singh — Website Samples</span>
+      <span>Every sample opens live. Final websites are built with the client's own photos, menu and details.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var buttons = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+  var countLine = document.getElementById("count-line");
+  var total = cards.length;
+
+  function applyFilter(filter) {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var match = filter === "all" || card.getAttribute("data-cat") === filter;
+      card.classList.toggle("hidden", !match);
+      if (match) {
+        shown += 1;
+        card.classList.add("in");
+      }
+    });
+    countLine.textContent = "Showing " + shown + " of " + total + " samples";
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      buttons.forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      applyFilter(btn.getAttribute("data-filter"));
+    });
+  });
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || !("IntersectionObserver" in window)) {
+    cards.forEach(function (card) { card.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry, i) {
+        if (entry.isIntersecting) {
+          entry.target.style.transitionDelay = (i % 3) * 70 + "ms";
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -4% 0px" });
+    cards.forEach(function (card) { io.observe(card); });
+    setTimeout(function () {
+      cards.forEach(function (card) { card.classList.add("in"); });
+    }, 2500);
+  }
+})();
+</script>
+</body>
+</html>
