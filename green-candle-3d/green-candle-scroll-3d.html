@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caffé Green Candle — Scroll to Enter (3D Demo)</title>
+<meta name="description" content="Scroll-driven 3D sample website for Caffé Green Candle, Vidyapeeth Gate No. 2, Varanasi. A culture of taste and class.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:auto}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:#0c1a13;color:#f5eedd;overflow-x:hidden}
+  #scene{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+  #spacer{height:640vh;position:relative;z-index:1;pointer-events:none}
+  #progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#2e9e5b,#e8b34b);z-index:40}
+  header{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:16px 22px;pointer-events:none}
+  .brand{font-family:Georgia,"Times New Roman",serif;font-size:1.05rem;letter-spacing:.14em;color:#f7ead0;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+  .brand small{display:block;font-family:"Segoe UI",system-ui,sans-serif;font-size:.62rem;letter-spacing:.34em;color:#e8b34b;margin-top:3px}
+  .badge{font-size:.66rem;letter-spacing:.22em;font-weight:700;color:#0c1a13;background:linear-gradient(135deg,#f0c169,#d99a35);padding:8px 13px;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+  .card{position:fixed;z-index:20;max-width:430px;background:rgba(9,24,16,.78);border:1px solid rgba(232,179,75,.45);border-radius:18px;padding:24px 26px;backdrop-filter:blur(10px);box-shadow:0 18px 50px rgba(0,0,0,.55);opacity:0;transform:translateY(26px);transition:opacity .55s ease,transform .55s ease;pointer-events:none}
+  .card.on{opacity:1;transform:translateY(0);pointer-events:auto}
+  .card .eyebrow{font-size:.66rem;letter-spacing:.32em;color:#e8b34b;font-weight:700;text-transform:uppercase;margin-bottom:9px}
+  .card h1,.card h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.12;font-size:clamp(1.7rem,4.6vw,2.6rem);color:#fdf6e3}
+  .card h1 em,.card h2 em{color:#f0c169;font-style:italic}
+  .card p{margin-top:11px;font-size:.95rem;line-height:1.55;color:#e6dcc4}
+  .card .meta{margin-top:14px;font-size:.82rem;color:#cdbf9f;line-height:1.7}
+  .card .meta b{color:#f0c169;font-weight:600}
+  #card1{left:5vw;bottom:9vh}
+  #card2{left:5vw;bottom:9vh}
+  #card4{right:5vw;bottom:7vh;width:min(430px,90vw)}
+  .scrollhint{margin-top:16px;display:inline-flex;align-items:center;gap:9px;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#f0c169}
+  .scrollhint .arr{display:inline-block;animation:bob 1.5s ease-in-out infinite;font-size:1rem}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+  #drinkLabel{position:fixed;left:50%;bottom:5vh;transform:translate(-50%,24px);z-index:22;text-align:center;opacity:0;transition:opacity .45s ease,transform .45s ease;pointer-events:none;width:min(92vw,760px)}
+  #drinkLabel.on{opacity:1;transform:translate(-50%,0)}
+  #drinkLabel .no{font-size:.68rem;letter-spacing:.4em;color:#e8b34b;font-weight:700;text-transform:uppercase;text-shadow:0 2px 10px #000}
+  #drinkLabel .name{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.3rem,7.5vw,4.3rem);line-height:1.05;color:#fdf6e3;text-shadow:0 4px 26px rgba(0,0,0,.9),0 0 44px rgba(232,179,75,.35)}
+  #drinkLabel .sub{margin-top:7px;font-size:clamp(.85rem,2.6vw,1.02rem);color:#eee2c6;text-shadow:0 2px 12px #000}
+  #dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:11px}
+  #dots span{width:9px;height:9px;border-radius:50%;background:rgba(245,238,221,.32);border:1px solid rgba(232,179,75,.5);transition:all .3s}
+  #dots span.on{background:#e8b34b;transform:scale(1.45);box-shadow:0 0 12px rgba(232,179,75,.8)}
+  form{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  form label{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:#cdbf9f;display:flex;flex-direction:column;gap:6px;min-width:0}
+  form .full{grid-column:1/-1}
+  form input,form select{width:100%;min-width:0;background:rgba(255,255,255,.07);border:1px solid rgba(232,179,75,.4);border-radius:10px;padding:11px 12px;color:#fdf6e3;font-size:.95rem;font-family:inherit;outline:none}
+  form input:focus,form select:focus{border-color:#e8b34b}
+  form select option{color:#14231a}
+  .wa{grid-column:1/-1;display:block;text-align:center;background:linear-gradient(135deg,#2fbf71,#1d9e57);color:#fff;font-weight:700;font-size:1rem;padding:14px;border-radius:12px;text-decoration:none;box-shadow:0 10px 26px rgba(29,158,87,.4);transition:transform .2s}
+  .wa:hover{transform:translateY(-2px)}
+  .fineprint{margin-top:11px;font-size:.74rem;color:#b7a982;line-height:1.55}
+  .fineprint a{color:#f0c169}
+  #fallback{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,#1d4630,#0c1a13 70%);padding:24px;text-align:center}
+  #fallback .box{max-width:520px}
+  #fallback h2{font-family:Georgia,serif;font-size:2rem;color:#fdf6e3;margin-bottom:12px}
+  #fallback p{color:#e6dcc4;line-height:1.6;margin-bottom:20px}
+  #fallback a{display:inline-block;background:#e8b34b;color:#14231a;font-weight:700;padding:13px 24px;border-radius:999px;text-decoration:none}
+  .rm-list{display:none}
+  body.reduced #spacer{height:auto;pointer-events:auto;padding:110px 5vw 60px}
+  body.reduced .card{position:relative;left:auto;right:auto;bottom:auto;opacity:1;transform:none;pointer-events:auto;margin:0 auto 26px}
+  body.reduced #drinkLabel{display:none}
+  body.reduced .rm-list{display:block;position:relative;z-index:20;max-width:430px;margin:0 auto 26px;background:rgba(9,24,16,.82);border:1px solid rgba(232,179,75,.45);border-radius:18px;padding:22px 26px}
+  body.reduced .rm-list h2{font-family:Georgia,serif;color:#fdf6e3;margin-bottom:10px}
+  body.reduced .rm-list li{margin:0 0 8px 18px;color:#e6dcc4;line-height:1.5}
+  @media (max-width:640px){
+    header{padding:13px 15px}
+    .brand{font-size:.9rem}
+    .card{left:4vw;right:4vw;max-width:none;padding:19px 20px}
+    #card1,#card2{bottom:7vh}
+    #card4{right:4vw;bottom:4vh;width:auto;max-height:82vh;overflow:auto}
+    #drinkLabel{bottom:4vh}
+    #dots{right:10px}
+  }
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div id="progress"></div>
+<header>
+  <div class="brand">CAFFÉ GREEN CANDLE<small>VARANASI</small></div>
+  <div class="badge">3D DEMO · SAMPLE</div>
+</header>
+
+<section class="card" id="card1">
+  <div class="eyebrow">Vidyapeeth Gate No. 2 · Varanasi</div>
+  <h1>A culture of <em>taste</em> &amp; class</h1>
+  <p>Chai, cold coffee, mocktails and snacks — step inside Caffé Green Candle.</p>
+  <div class="scrollhint">Scroll to enter <span class="arr">↓</span></div>
+</section>
+
+<section class="card" id="card2">
+  <div class="eyebrow">Inside the café</div>
+  <h2>Warm lights, <em>fresh</em> counter</h2>
+  <p>Every drink is made fresh at the counter — keep scrolling, the counter is right ahead.</p>
+  <div class="meta">Open daily · <b>9 AM – 10 PM</b></div>
+</section>
+
+<div id="drinkLabel">
+  <div class="no" id="drinkNo">01 · From the counter</div>
+  <div class="name" id="drinkName">Iced Lemon Soda</div>
+  <div class="sub" id="drinkSub">Tall glass mug, lemon slice, striped straw</div>
+</div>
+
+<section class="card" id="card4">
+  <div class="eyebrow">Book your table</div>
+  <h2>See you at <em>Green Candle</em></h2>
+  <form id="bookForm">
+    <label class="full">Your name<input id="fName" type="text" placeholder="Your name" autocomplete="name"></label>
+    <label>Date<input id="fDate" type="date"></label>
+    <label>Guests
+      <select id="fGuests">
+        <option>2 guests</option><option>3 guests</option><option>4 guests</option>
+        <option>5 guests</option><option>6+ guests</option>
+      </select>
+    </label>
+    <a class="wa" id="waBtn" href="https://wa.me/917991702203" target="_blank" rel="noopener">Book on WhatsApp</a>
+  </form>
+  <p class="fineprint">Caffé Green Candle, Vidyapeeth Gate No. 2, Varanasi · Open daily 9 AM – 10 PM · Call / WhatsApp <a href="tel:+917991702203">+91 79917 02203</a> · Instagram <a href="https://www.instagram.com/caffe_green_candle/" target="_blank" rel="noopener">@caffe_green_candle</a><br>Demo sample website — final version with the café's full menu after approval.</p>
+</section>
+
+<div class="rm-list">
+  <h2>From the counter</h2>
+  <ul>
+    <li><b>Iced Lemon Soda</b> — tall glass mug, lemon slice, striped straw</li>
+    <li><b>Mint Mojito</b> — fresh mint, lime and soda over ice</li>
+    <li><b>Cold Coffee</b> — blended thick, chocolate drizzle</li>
+    <li><b>Masala Chai</b> — hot kulhad chai, made fresh</li>
+  </ul>
+</div>
+
+<div id="dots"><span></span><span></span><span></span><span></span></div>
+<div id="spacer"></div>
+
+<div id="fallback">
+  <div class="box">
+    <h2>Caffé Green Candle</h2>
+    <p>Your browser could not start the 3D view. You can still see the full sample website with photos, menu and booking.</p>
+    <a href="https://rudra1123.github.io/website-samples/green-candle/">View the sample website</a>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduced) document.body.classList.add("reduced");
+var isMobile = Math.min(window.innerWidth, window.innerHeight) < 640;
+
+/* ---------- WhatsApp booking link ---------- */
+var waBtn = document.getElementById("waBtn");
+function updateWa(){
+  var name = document.getElementById("fName").value.trim();
+  var date = document.getElementById("fDate").value;
+  var guests = document.getElementById("fGuests").value;
+  var msg = "Hello Caffé Green Candle, I would like to book a table.";
+  if(name) msg += "\nName: " + name;
+  if(date) msg += "\nDate: " + date;
+  msg += "\nGuests: " + guests;
+  waBtn.href = "https://wa.me/917991702203?text=" + encodeURIComponent(msg);
+}
+["fName","fDate","fGuests"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", updateWa);
+  document.getElementById(id).addEventListener("change", updateWa);
+});
+updateWa();
+
+/* ---------- Renderer ---------- */
+var canvas = document.getElementById("scene");
+var renderer;
+try{
+  if(typeof THREE === "undefined") throw new Error("three missing");
+  renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:true});
+}catch(e){
+  document.getElementById("fallback").style.display = "flex";
+  return;
+}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+
+var scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0d2016);
+scene.fog = new THREE.Fog(0x0d2016, 14, 30);
+var camera = new THREE.PerspectiveCamera(46, window.innerWidth/window.innerHeight, 0.1, 80);
+
+/* ---------- Helpers ---------- */
+function canvasTex(w,h,draw){
+  var c = document.createElement("canvas"); c.width=w; c.height=h;
+  draw(c.getContext("2d"), w, h);
+  var t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+function std(color, rough, metal, extra){
+  var m = new THREE.MeshStandardMaterial({color:color, roughness:(rough==null?0.8:rough), metalness:(metal||0)});
+  if(extra) for(var k in extra) m[k]=extra[k];
+  return m;
+}
+function box(parent,w,h,d,x,y,z,material){
+  var m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), material);
+  m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true;
+  parent.add(m); return m;
+}
+function cyl(parent,rt,rb,h,x,y,z,material,seg){
+  var m = new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||28), material);
+  m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true;
+  parent.add(m); return m;
+}
+function sph(parent,r,x,y,z,material,sx,sy,sz){
+  var m = new THREE.Mesh(new THREE.SphereGeometry(r,22,16), material);
+  m.position.set(x,y,z); m.scale.set(sx||1,sy||1,sz||1);
+  m.castShadow=true; parent.add(m); return m;
+}
+var glowTex = canvasTex(128,128,function(g){
+  var gr=g.createRadialGradient(64,64,2,64,64,64);
+  gr.addColorStop(0,"rgba(255,214,140,1)");
+  gr.addColorStop(0.35,"rgba(255,180,80,.55)");
+  gr.addColorStop(1,"rgba(255,160,60,0)");
+  g.fillStyle=gr; g.fillRect(0,0,128,128);
+});
+function glow(parent,x,y,z,scale,opacity){
+  var s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,opacity:opacity||0.7,depthWrite:false,blending:THREE.AdditiveBlending}));
+  s.position.set(x,y,z); s.scale.set(scale,scale,1); parent.add(s); return s;
+}
+var woodTex = canvasTex(512,512,function(g,w,h){
+  g.fillStyle="#8a5a33"; g.fillRect(0,0,w,h);
+  for(var i=0;i<90;i++){
+    g.strokeStyle="rgba("+(90+Math.random()*70|0)+","+(52+Math.random()*38|0)+",24,"+(0.16+Math.random()*0.3)+")";
+    g.lineWidth=1+Math.random()*4; g.beginPath();
+    var y=Math.random()*h; g.moveTo(0,y);
+    for(var x=0;x<=w;x+=32) g.lineTo(x, y+Math.sin(x*0.02+i)*5);
+    g.stroke();
+  }
+  for(var p=0;p<4;p++){ g.fillStyle="rgba(60,34,14,.55)"; g.fillRect(0,p*128,w,3); }
+});
+woodTex.wrapS=woodTex.wrapT=THREE.RepeatWrapping;
+var floorTex = canvasTex(512,512,function(g,w,h){
+  var cols=["#d8c9a8","#c9b48c","#e2d4b4","#bfa87e"];
+  for(var y=0;y<4;y++)for(var x=0;x<4;x++){
+    g.fillStyle=cols[(x+y)%4]; g.fillRect(x*128,y*128,128,128);
+    g.strokeStyle="rgba(90,70,40,.5)"; g.lineWidth=3; g.strokeRect(x*128,y*128,128,128);
+  }
+});
+floorTex.wrapS=floorTex.wrapT=THREE.RepeatWrapping; floorTex.repeat.set(3,3);
+var wallTex = canvasTex(256,256,function(g,w,h){
+  g.fillStyle="#e9dfae"; g.fillRect(0,0,w,h);
+  for(var i=0;i<2600;i++){
+    g.fillStyle="rgba(160,140,80,"+(Math.random()*0.09)+")";
+    g.fillRect(Math.random()*w,Math.random()*h,2,2);
+  }
+});
+wallTex.wrapS=wallTex.wrapT=THREE.RepeatWrapping; wallTex.repeat.set(4,2);
+
+/* ---------- Lights ---------- */
+scene.add(new THREE.HemisphereLight(0xfff2d8, 0x1c3524, 0.75));
+var moon = new THREE.DirectionalLight(0xbfd8ff, 0.35);
+moon.position.set(-6,9,8); scene.add(moon);
+var frontWarm = new THREE.PointLight(0xffb45e, 55, 18, 1.8);
+frontWarm.position.set(0,3.2,3.4); scene.add(frontWarm);
+var hallLight = new THREE.PointLight(0xffc27a, 42, 13, 1.8);
+hallLight.position.set(0,3.0,-3.4); scene.add(hallLight);
+var counterSpot = new THREE.SpotLight(0xffd9a0, 90, 12, 0.75, 0.55, 1.6);
+counterSpot.position.set(0,3.35,-4.6);
+counterSpot.target.position.set(0,1.35,-7);
+counterSpot.castShadow=true;
+counterSpot.shadow.mapSize.set(1024,1024);
+scene.add(counterSpot); scene.add(counterSpot.target);
+var activeLight = new THREE.PointLight(0xffcf8a, 9, 3.2, 1.8);
+activeLight.position.set(-1.8,2.25,-6.7); scene.add(activeLight);
+
+/* ---------- Materials ---------- */
+var M = {
+  greenWall: std(0x1d4a30,0.9),
+  deepGreen: std(0x143626,0.92),
+  cream: std(0xf0e3c2,0.85),
+  paleWall: new THREE.MeshStandardMaterial({map:wallTex,roughness:0.95}),
+  wood: new THREE.MeshStandardMaterial({map:woodTex,roughness:0.72}),
+  darkWood: std(0x5d3c20,0.8),
+  blackGloss: std(0x111417,0.22,0.25),
+  steel: std(0xb9c0c4,0.32,0.85),
+  brass: std(0xc9973f,0.35,0.8),
+  leaf: std(0x2e7d46,0.9),
+  leafDark: std(0x1f5c33,0.9),
+  terracotta: std(0xa85a34,0.9),
+  skin: std(0xb97a52,0.65),
+  hair: std(0x1d1712,0.85),
+  shirt: std(0x2e6b4a,0.85),
+  jeans: std(0x2c3a52,0.9)
+};
+var glassMat = new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:0.26,roughness:0.06,metalness:0,side:THREE.DoubleSide,depthWrite:false});
+var plasticMat = new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:0.34,roughness:0.18,metalness:0,side:THREE.DoubleSide,depthWrite:false});
+
+/* ---------- Ground / street ---------- */
+var ground = new THREE.Mesh(new THREE.PlaneGeometry(46,30), std(0x23282b,0.55,0.1));
+ground.rotation.x=-Math.PI/2; ground.position.set(0,0,7); ground.receiveShadow=true; scene.add(ground);
+for(var i=-3;i<=3;i++) box(scene,1.15,0.012,0.14,i*2.1,0.008,6.4,std(0xd8d2bd,0.7));
+var floor = new THREE.Mesh(new THREE.PlaneGeometry(9.4,10), new THREE.MeshStandardMaterial({map:floorTex,roughness:0.5}));
+floor.rotation.x=-Math.PI/2; floor.position.set(0,0.012,-4.8); floor.receiveShadow=true; scene.add(floor);
+
+/* stars */
+(function(){
+  var n=isMobile?160:340, pos=new Float32Array(n*3);
+  for(var i=0;i<n;i++){ pos[i*3]=(Math.random()-0.5)*36; pos[i*3+1]=5.5+Math.random()*9; pos[i*3+2]=6+Math.random()*10; }
+  var geo=new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(pos,3));
+  scene.add(new THREE.Points(geo,new THREE.PointsMaterial({color:0xfff3d0,size:0.055,transparent:true,opacity:0.85})));
+  glow(scene,-6.4,7.6,11,2.6,0.5);
+  sph(scene,0.42,-6.4,7.6,11,std(0xf6ecd2,0.9,0,{emissive:0x8a7c55,emissiveIntensity:0.5}));
+})();
+
+/* ---------- Café building ---------- */
+var cafe = new THREE.Group(); scene.add(cafe);
+box(cafe,3.65,4.3,0.35,-2.68,2.15,0,M.greenWall);
+box(cafe,3.65,4.3,0.35, 2.68,2.15,0,M.greenWall);
+box(cafe,1.7,1.65,0.35,0,3.48,0,M.greenWall);
+box(cafe,9.3,0.28,0.6,0,4.42,0,M.deepGreen);
+box(cafe,9.3,0.16,0.5,0,0.08,0.05,M.deepGreen);
+box(cafe,0.12,2.7,0.42,-0.91,1.35,0,M.cream);
+box(cafe,0.12,2.7,0.42, 0.91,1.35,0,M.cream);
+box(cafe,1.94,0.12,0.42,0,2.71,0,M.cream);
+var doorL=box(cafe,0.8,2.6,0.07,-1.18,1.3,-0.42,M.darkWood); doorL.rotation.y=0.85;
+var doorR=box(cafe,0.8,2.6,0.07, 1.18,1.3,-0.42,M.darkWood); doorR.rotation.y=-0.85;
+[-2.68,2.68].forEach(function(x){
+  var win=new THREE.Mesh(new THREE.PlaneGeometry(2.5,1.9),
+    new THREE.MeshStandardMaterial({color:0xffc98a,transparent:true,opacity:0.42,roughness:0.15,emissive:0x9a5c1e,emissiveIntensity:0.55,side:THREE.DoubleSide}));
+  win.position.set(x,1.85,0.19); cafe.add(win);
+  box(cafe,2.66,0.1,0.1,x,2.85,0.2,M.cream);
+  box(cafe,2.66,0.1,0.1,x,0.85,0.2,M.cream);
+  box(cafe,0.1,2.1,0.1,x-1.33,1.85,0.2,M.cream);
+  box(cafe,0.1,2.1,0.1,x+1.33,1.85,0.2,M.cream);
+  box(cafe,0.07,1.9,0.07,x,1.85,0.2,M.cream);
+  box(cafe,2.5,0.07,0.07,x,1.85,0.2,M.cream);
+});
+var signTex = canvasTex(1400,300,function(g,w,h){
+  g.fillStyle="#10281a"; g.fillRect(0,0,w,h);
+  g.strokeStyle="#e8b34b"; g.lineWidth=6; g.strokeRect(18,18,w-36,h-36);
+  g.textAlign="center";
+  g.fillStyle="#f6c96b";
+  g.font="700 104px Georgia, serif";
+  g.shadowColor="#ffb84d"; g.shadowBlur=34;
+  g.fillText("CAFFÉ GREEN CANDLE", w/2, 140);
+  g.shadowBlur=16; g.fillStyle="#f5eedd";
+  g.font="600 44px Georgia, serif";
+  g.fillText("A culture of taste & class", w/2, 222);
+  g.shadowBlur=26; g.fillStyle="#ffd98a";
+  g.beginPath(); g.ellipse(96,120,17,34,0,0,Math.PI*2); g.fill();
+  g.fillStyle="#f5eedd"; g.fillRect(80,158,32,74);
+  g.beginPath(); g.ellipse(w-96,120,17,34,0,0,Math.PI*2); g.fillStyle="#ffd98a"; g.fill();
+  g.fillStyle="#f5eedd"; g.fillRect(w-112,158,32,74);
+});
+var sign=new THREE.Mesh(new THREE.PlaneGeometry(6.6,1.42),
+  new THREE.MeshStandardMaterial({map:signTex,emissive:0xffffff,emissiveMap:signTex,emissiveIntensity:0.85,roughness:0.6}));
+sign.position.set(0,3.62,0.24); cafe.add(sign);
+box(cafe,6.85,1.62,0.14,0,3.62,0.12,M.deepGreen);
+glow(cafe,0,3.62,0.65,5.2,0.34);
+var bulbMat=std(0xffd98a,0.4,0,{emissive:0xffa63e,emissiveIntensity:2.2});
+function stringLights(parent,x1,x2,y,z,sag,count){
+  var pts=[];
+  for(var i=0;i<=40;i++){
+    var t=i/40, x=x1+(x2-x1)*t, yy=y-Math.sin(t*Math.PI)*sag;
+    pts.push(new THREE.Vector3(x,yy,z));
+  }
+  var line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
+    new THREE.LineBasicMaterial({color:0x2a2118}));
+  parent.add(line);
+  for(var j=0;j<count;j++){
+    var t2=(j+0.5)/count, bx=x1+(x2-x1)*t2, by=y-Math.sin(t2*Math.PI)*sag-0.07;
+    sph(parent,0.045,bx,by,z,bulbMat);
+    glow(parent,bx,by,z+0.03,0.42,0.5);
+  }
+}
+stringLights(cafe,-4.3,0,3.05,0.55,0.34,isMobile?7:10);
+stringLights(cafe,0,4.3,3.05,0.55,0.34,isMobile?7:10);
+function plant(parent,x,z,s){
+  cyl(parent,0.3*s,0.23*s,0.46*s,x,0.23*s,z,M.terracotta,18);
+  cyl(parent,0.035*s,0.05*s,0.6*s,x,0.72*s,z,M.darkWood,10);
+  sph(parent,0.44*s,x,1.28*s,z,M.leafDark,1,1.15,1);
+  sph(parent,0.34*s,x-0.3*s,1.05*s,z+0.08,M.leaf,1,1,1);
+  sph(parent,0.32*s,x+0.3*s,1.1*s,z-0.05,M.leaf,1,1,1);
+  sph(parent,0.26*s,x+0.05,1.62*s,z,M.leaf,1,1,1);
+}
+plant(cafe,-1.75,0.75,1); plant(cafe,2.15,0.75,0.9);
+plant(cafe,-4.15,0.7,1.15); plant(cafe,4.15,0.7,1.15);
+
+/* ---------- Interior shell ---------- */
+box(cafe,0.3,3.7,10,-4.65,1.85,-4.8,M.paleWall);
+box(cafe,0.3,3.7,10, 4.65,1.85,-4.8,M.paleWall);
+box(cafe,9.6,3.7,0.3,0,1.85,-9.7,M.paleWall);
+box(cafe,9.6,0.24,10,0,3.78,-4.8,std(0xe8dcc0,0.95));
+box(cafe,7.4,2.5,0.1,0,2.0,-9.5,M.greenWall);
+[-1.6,-3.6,-5.6,-7.6].forEach(function(z){ box(cafe,9.3,0.18,0.24,0,3.55,z,M.darkWood); });
+var pendants=[];
+[-2.6,0,2.6].forEach(function(x){
+  var g=new THREE.Group(); g.position.set(x,3.66,-3.6); cafe.add(g);
+  cyl(g,0.016,0.016,0.85,0,-0.42,0,std(0x222222,0.6),8);
+  var shade=cyl(g,0.09,0.34,0.34,0,-0.98,0,std(0x1d4a30,0.45,0.35),26);
+  shade.material.side=THREE.DoubleSide;
+  sph(g,0.085,0,-1.12,0,bulbMat);
+  glow(g,0,-1.14,0,1.15,0.55);
+  pendants.push(g);
+});
+[-1.7,1.7].forEach(function(x){
+  var g=new THREE.Group(); g.position.set(x,3.66,-6.9); cafe.add(g);
+  cyl(g,0.016,0.016,0.7,0,-0.35,0,std(0x222222,0.6),8);
+  cyl(g,0.08,0.3,0.3,0,-0.82,0,std(0x8a5a20,0.4,0.6),26);
+  sph(g,0.075,0,-0.95,0,bulbMat);
+  glow(g,0,-0.97,0,1.0,0.5);
+  pendants.push(g);
+});
+function poster(x,y,z,ry,title,sub,bg,fg){
+  var tex=canvasTex(360,460,function(g,w,h){
+    g.fillStyle=bg; g.fillRect(0,0,w,h);
+    g.strokeStyle=fg; g.lineWidth=5; g.strokeRect(20,20,w-40,h-40);
+    g.fillStyle=fg; g.textAlign="center";
+    g.font="700 54px Georgia,serif";
+    var words=title.split(" ");
+    words.forEach(function(word,i){ g.fillText(word,w/2,150+i*64); });
+    g.font="italic 34px Georgia,serif";
+    g.fillText(sub,w/2,150+words.length*64+26);
+  });
+  var p=new THREE.Mesh(new THREE.PlaneGeometry(0.85,1.08),new THREE.MeshStandardMaterial({map:tex,roughness:0.85}));
+  p.position.set(x,y,z); p.rotation.y=ry; cafe.add(p);
+  var f=box(cafe,0.95,1.18,0.05,x,y,z,M.darkWood); f.rotation.y=ry;
+  p.translateZ(0.035);
+}
+poster(-4.46,2.05,-3.2,Math.PI/2,"FRESH MOJITO","mint & lime","#173f2c","#f0c169");
+poster(4.46,2.05,-3.2,-Math.PI/2,"COLD COFFEE","thick & creamy","#f0e3c2","#5d3c20");
+poster(-4.46,2.05,-6.2,Math.PI/2,"MASALA CHAI","kulhad special","#f0e3c2","#8a4a1e");
+
+function tableSet(x,z){
+  var g=new THREE.Group(); g.position.set(x,0,z); cafe.add(g);
+  cyl(g,0.62,0.62,0.06,0,0.78,0,M.wood,30);
+  cyl(g,0.05,0.05,0.75,0,0.38,0,M.blackGloss,12);
+  cyl(g,0.34,0.38,0.05,0,0.03,0,M.blackGloss,24);
+  cyl(g,0.09,0.07,0.16,0.22,0.89,0.1,M.terracotta,18);
+  cyl(g,0.11,0.11,0.02,0.22,0.82,0.1,M.cream,20);
+  [[-0.95,0,Math.PI/2],[0.95,0,-Math.PI/2]].forEach(function(c){
+    var ch=new THREE.Group(); ch.position.set(c[0],0,c[1]); ch.rotation.y=c[2]; g.add(ch);
+    box(ch,0.46,0.06,0.44,0,0.47,0,M.wood);
+    box(ch,0.46,0.55,0.06,0,0.82,-0.2,M.wood);
+    [[-0.19,-0.18],[0.19,-0.18],[-0.19,0.18],[0.19,0.18]].forEach(function(l){
+      cyl(ch,0.025,0.025,0.47,l[0],0.235,l[1],M.darkWood,8);
+    });
+  });
+}
+tableSet(-3.0,-3.4); tableSet(3.0,-3.4); tableSet(-3.1,-5.6); tableSet(3.1,-5.6);
+
+/* ---------- Counter ---------- */
+var counter=new THREE.Group(); cafe.add(counter);
+box(counter,5.6,1.28,0.95,0,0.64,-7.05,M.deepGreen);
+for(var px=-2.4;px<=2.41;px+=0.8) box(counter,0.62,1.02,0.05,px,0.62,-6.56,M.greenWall);
+box(counter,5.85,0.07,1.12,0,1.315,-7.05,M.blackGloss);
+box(counter,5.85,0.05,0.06,0,1.24,-6.5,M.brass);
+var counterTopY=1.35;
+box(counter,6.4,0.07,0.42,0,2.32,-9.25,M.wood);
+box(counter,6.4,0.07,0.42,0,2.92,-9.25,M.wood);
+var jarCols=[0xc46a2a,0x7fae4c,0xd8b34a,0x9a4a3a,0xe3d3a8,0x5d8a4a];
+for(var jx=-2.9;jx<=2.91;jx+=0.58){
+  var jc=jarCols[Math.abs(Math.round(jx*10))%jarCols.length];
+  cyl(counter,0.13,0.13,0.34,jx,2.53,-9.25,std(jc,0.35),18);
+  cyl(counter,0.14,0.14,0.05,jx,2.72,-9.25,M.brass,18);
+  cyl(counter,0.09,0.11,0.42,jx+0.24,3.17,-9.25,std(jc,0.25,0.1),16);
+  cyl(counter,0.035,0.035,0.14,jx+0.24,3.45,-9.25,M.darkWood,10);
+}
+var menuTex=canvasTex(1200,420,function(g,w,h){
+  g.fillStyle="#122a1c"; g.fillRect(0,0,w,h);
+  g.strokeStyle="#e8b34b"; g.lineWidth=5; g.strokeRect(16,16,w-32,h-32);
+  g.textAlign="center"; g.fillStyle="#f0c169";
+  g.font="700 64px Georgia,serif"; g.fillText("MENU",w/2,92);
+  g.fillStyle="#f5eedd"; g.font="42px Georgia,serif";
+  g.fillText("Masala Chai  ·  Cold Coffee  ·  Shakes",w/2,178);
+  g.fillText("Mint Mojito  ·  Lemon Soda  ·  Mocktails",w/2,248);
+  g.fillText("Sandwich  ·  Burger  ·  Pizza  ·  Pasta  ·  Fried Rice",w/2,318);
+  g.fillStyle="#e8b34b"; g.font="italic 36px Georgia,serif";
+  g.fillText("Ask at the counter",w/2,378);
+});
+var menu=new THREE.Mesh(new THREE.PlaneGeometry(3.6,1.26),
+  new THREE.MeshStandardMaterial({map:menuTex,emissive:0xffffff,emissiveMap:menuTex,emissiveIntensity:0.35,roughness:0.8}));
+menu.position.set(0,3.05,-9.42); counter.add(menu);
+
+(function(){
+  var g=new THREE.Group(); g.position.set(-2.42,counterTopY,-7.42); g.rotation.y=0.38; counter.add(g);
+  box(g,0.52,0.05,0.4,0,0.03,0,M.blackGloss);
+  var neck=box(g,0.09,0.42,0.07,0,0.24,-0.1,M.blackGloss); neck.rotation.x=0.25;
+  var posTex=canvasTex(420,300,function(c,w,h){
+    c.fillStyle="#e8eef2"; c.fillRect(0,0,w,h);
+    c.fillStyle="#1d4a30"; c.fillRect(0,0,w,54);
+    c.fillStyle="#fff"; c.font="700 28px Arial"; c.textAlign="left";
+    c.fillText("GREEN CANDLE",18,37);
+    var cols=["#f0c169","#9fd3ae","#f2b8a0","#a8c8e8","#e8d8a8","#c8b8e8"];
+    for(var r=0;r<3;r++)for(var col=0;col<4;col++){
+      c.fillStyle=cols[(r*4+col)%6];
+      c.fillRect(18+col*98,72+r*62,86,50);
+    }
+    c.fillStyle="#1d4a30"; c.fillRect(18,262,w-36,28);
+  });
+  var scr=box(g,0.78,0.56,0.05,0,0.62,0,M.blackGloss); scr.rotation.x=-0.16;
+  var face=new THREE.Mesh(new THREE.PlaneGeometry(0.7,0.48),
+    new THREE.MeshStandardMaterial({map:posTex,emissive:0xffffff,emissiveMap:posTex,emissiveIntensity:0.7}));
+  face.position.set(0,0.625,0.032); face.rotation.x=-0.16; g.add(face);
+  box(g,0.46,0.2,0.42,-0.62,0.1,0.05,M.blackGloss);
+  box(g,0.3,0.02,0.05,-0.62,0.21,0.05,std(0x333333,0.6));
+})();
+(function(){
+  var g=new THREE.Group(); g.position.set(2.48,counterTopY,-7.45); g.rotation.y=-0.3; counter.add(g);
+  box(g,0.52,0.42,0.55,0,0.21,0,std(0x2a2d30,0.4,0.4));
+  box(g,0.54,0.1,0.57,0,0.46,0,M.steel);
+  var dial=cyl(g,0.07,0.07,0.05,-0.12,0.24,0.3,M.blackGloss,20); dial.rotation.x=Math.PI/2;
+  box(g,0.09,0.14,0.04,0.13,0.24,0.29,M.blackGloss);
+  var jar=cyl(g,0.24,0.17,0.52,0,0.78,0,plasticMat,22); jar.castShadow=false;
+  cyl(g,0.21,0.155,0.34,0,0.69,0,std(0xd9b380,0.5),22);
+  cyl(g,0.25,0.25,0.06,0,1.07,0,std(0x3a3d40,0.5),22);
+  var handle=new THREE.Mesh(new THREE.TorusGeometry(0.16,0.028,10,22,Math.PI),plasticMat);
+  handle.position.set(0.26,0.8,0); handle.rotation.z=-Math.PI/2; g.add(handle);
+})();
+function sodaBottle(x,z){
+  var g=new THREE.Group(); g.position.set(x,counterTopY,z); counter.add(g);
+  var green=new THREE.MeshPhysicalMaterial({color:0x18b84a,transparent:true,opacity:0.82,roughness:0.15});
+  cyl(g,0.085,0.09,0.34,0,0.17,0,green,20);
+  cyl(g,0.032,0.085,0.13,0,0.4,0,green,20);
+  cyl(g,0.036,0.036,0.05,0,0.49,0,std(0x2456c8,0.5),16);
+  cyl(g,0.088,0.088,0.13,0,0.17,0,std(0xe8f4e8,0.6),20);
+}
+sodaBottle(-0.08,-7.42); sodaBottle(-2.05,-7.5);
+
+/* ---------- Drink builders (matched to photos) ---------- */
+function iceCubes(parent,yTop,radius,count){
+  var iceMat=new THREE.MeshPhysicalMaterial({color:0xf4fbff,transparent:true,opacity:0.72,roughness:0.12});
+  for(var i=0;i<count;i++){
+    var s=0.055+Math.random()*0.035;
+    var cube=new THREE.Mesh(new THREE.BoxGeometry(s,s*0.8,s),iceMat);
+    var a=Math.random()*Math.PI*2, r=Math.random()*radius;
+    cube.position.set(Math.cos(a)*r, yTop-Math.random()*0.16, Math.sin(a)*r);
+    cube.rotation.set(Math.random(),Math.random(),Math.random());
+    parent.add(cube);
+  }
+}
+function bubbles(parent,height,radius,count){
+  var n=isMobile?Math.round(count*0.55):count;
+  var pos=new Float32Array(n*3);
+  for(var i=0;i<n;i++){
+    var a=Math.random()*Math.PI*2, r=Math.random()*radius;
+    pos[i*3]=Math.cos(a)*r; pos[i*3+1]=0.05+Math.random()*height; pos[i*3+2]=Math.sin(a)*r;
+  }
+  var geo=new THREE.BufferGeometry();
+  geo.setAttribute("position",new THREE.BufferAttribute(pos,3));
+  var pts=new THREE.Points(geo,new THREE.PointsMaterial({color:0xffffff,size:0.012,transparent:true,opacity:0.75}));
+  parent.add(pts);
+}
+function lemonSlice(radius){
+  var g=new THREE.Group();
+  var flesh=new THREE.Mesh(new THREE.CircleGeometry(radius,28),
+    new THREE.MeshStandardMaterial({color:0xf7e26b,roughness:0.55,side:THREE.DoubleSide,emissive:0x6a5a10,emissiveIntensity:0.25}));
+  g.add(flesh);
+  var rind=new THREE.Mesh(new THREE.TorusGeometry(radius,0.014,8,32),std(0xe8c51e,0.6));
+  g.add(rind);
+  for(var i=0;i<6;i++){
+    var seg=box(g,radius*0.92,0.008,0.004,radius*0.46,0,0.002,std(0xfdf3b0,0.7));
+    seg.castShadow=false;
+    var pivot=new THREE.Group(); pivot.rotation.z=i*Math.PI/3;
+    g.remove(seg); pivot.add(seg); g.add(pivot);
+  }
+  sph(g,0.016,0,0,0.004,std(0xfdf3b0,0.7));
+  return g;
+}
+function glassMug(){
+  var g=new THREE.Group();
+  var body=cyl(g,0.165,0.15,0.52,0,0.30,0,glassMat,14);
+  body.castShadow=false; body.renderOrder=4;
+  var base=cyl(g,0.155,0.16,0.1,0,0.05,0,glassMat,14); base.castShadow=false; base.renderOrder=4;
+  var rim=new THREE.Mesh(new THREE.TorusGeometry(0.165,0.011,8,36),glassMat);
+  rim.rotation.x=Math.PI/2; rim.position.y=0.56; rim.renderOrder=4; g.add(rim);
+  var handle=new THREE.Mesh(new THREE.TorusGeometry(0.135,0.026,10,26,Math.PI),glassMat);
+  handle.position.set(-0.165,0.32,0); handle.rotation.z=Math.PI/2; handle.renderOrder=4; g.add(handle);
+  return g;
+}
+function woodenBoard(parent,x,z,r){
+  return cyl(parent,r,r*0.96,0.045,x,counterTopY+0.023,z,M.wood,36);
+}
+var drinks=[];
+
+/* 1 — Iced Lemon Soda */
+(function(){
+  var x=-1.8, z=-6.98;
+  woodenBoard(counter,x,z,0.42);
+  var g=new THREE.Group(); g.position.set(x,counterTopY+0.045,z); counter.add(g);
+  var liquid=cyl(g,0.148,0.136,0.44,0,0.30,0,
+    new THREE.MeshPhysicalMaterial({color:0xe9dc9d,transparent:true,opacity:0.78,roughness:0.15}),26);
+  liquid.renderOrder=1;
+  var wedge=lemonSlice(0.085);
+  wedge.position.set(0.03,0.26,0.07); wedge.rotation.set(0.4,0.3,0.7); g.add(wedge);
+  iceCubes(g,0.52,0.09,7);
+  bubbles(g,0.42,0.12,90);
+  g.add(glassMug());
+  var rimSlice=lemonSlice(0.105);
+  rimSlice.position.set(0.17,0.60,0.02); rimSlice.rotation.set(-0.15,0.25,0.2); g.add(rimSlice);
+  var strawTex=canvasTex(128,128,function(c,w,h){
+    c.fillStyle="#f5f5f5"; c.fillRect(0,0,w,h);
+    c.fillStyle="#151515";
+    for(var i=-2;i<6;i++){
+      c.save(); c.translate(i*36,0); c.rotate(0.6); c.fillRect(0,-40,18,h+90); c.restore();
+    }
+  });
+  strawTex.wrapS=strawTex.wrapT=THREE.RepeatWrapping; strawTex.repeat.set(1,2);
+  var straw=cyl(g,0.02,0.02,0.62,-0.045,0.72,0,
+    new THREE.MeshStandardMaterial({map:strawTex,roughness:0.5}),14);
+  straw.rotation.z=0.13;
+  var half=lemonSlice(0.09);
+  half.position.set(0.3,0.012,0.24); half.rotation.x=-Math.PI/2; g.add(half);
+  drinks.push({group:g,x:x});
+})();
+
+/* 2 — Mint Mojito */
+(function(){
+  var x=-0.6, z=-6.98;
+  woodenBoard(counter,x,z,0.42);
+  var g=new THREE.Group(); g.position.set(x,counterTopY+0.045,z); counter.add(g);
+  var greenBase=cyl(g,0.14,0.132,0.14,0,0.15,0,
+    new THREE.MeshPhysicalMaterial({color:0x12c93a,transparent:true,opacity:0.92,roughness:0.15,emissive:0x0a6a1e,emissiveIntensity:0.55}),26);
+  greenBase.renderOrder=1;
+  var top=cyl(g,0.148,0.14,0.32,0,0.37,0,
+    new THREE.MeshPhysicalMaterial({color:0xd9ecc8,transparent:true,opacity:0.62,roughness:0.15}),26);
+  top.renderOrder=1;
+  for(var i=0;i<9;i++){
+    var leaf=sph(g,0.045,(Math.random()-0.5)*0.18,0.18+Math.random()*0.34,(Math.random()-0.5)*0.18,
+      std(0x2e8a3e,0.8),1,0.28,0.55);
+    leaf.rotation.set(Math.random()*2,Math.random()*2,Math.random()*2);
+  }
+  var lime=lemonSlice(0.08);
+  lime.position.set(0.16,0.58,0.03); lime.rotation.set(-0.1,0.3,-0.25); g.add(lime);
+  iceCubes(g,0.52,0.09,7);
+  bubbles(g,0.44,0.12,110);
+  g.add(glassMug());
+  var sprig=new THREE.Group(); sprig.position.set(-0.05,0.56,0); g.add(sprig);
+  for(var s=0;s<5;s++){
+    var lf=sph(sprig,0.055,Math.cos(s*1.26)*0.06,0.05+s*0.018,Math.sin(s*1.26)*0.06,std(0x35a047,0.75),1,0.3,0.6);
+    lf.rotation.y=-s*1.26; lf.rotation.z=0.5;
+  }
+  drinks.push({group:g,x:x});
+})();
+
+/* 3 — Cold Coffee */
+(function(){
+  var x=0.6, z=-6.98;
+  cyl(counter,0.34,0.32,0.035,x,counterTopY+0.018,z,M.steel,32);
+  var g=new THREE.Group(); g.position.set(x,counterTopY+0.035,z); counter.add(g);
+  var coffee=cyl(g,0.158,0.115,0.44,0,0.25,0,std(0xb98a5a,0.42),28);
+  coffee.renderOrder=1;
+  cyl(g,0.15,0.145,0.07,0,0.475,0,std(0xf7ead2,0.55),28);
+  var swirl=new THREE.Mesh(new THREE.TorusGeometry(0.085,0.038,12,28),std(0xfff6e4,0.5));
+  swirl.rotation.x=Math.PI/2; swirl.position.y=0.53; swirl.castShadow=true; g.add(swirl);
+  sph(g,0.055,0,0.575,0,std(0xfff6e4,0.5),1,0.75,1);
+  var choc=std(0x3d1d10,0.35);
+  for(var d=0;d<7;d++){
+    var a=d/7*Math.PI*2+0.4;
+    var pts=[];
+    for(var s2=0;s2<=5;s2++){
+      var t=s2/5, rr=0.152-t*0.034;
+      pts.push(new THREE.Vector3(Math.cos(a+Math.sin(t*5+d)*0.14)*rr, 0.48-t*0.4, Math.sin(a+Math.sin(t*5+d)*0.14)*rr));
+    }
+    var tube=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),20,0.011,7),choc);
+    tube.renderOrder=2; g.add(tube);
+  }
+  for(var d2=0;d2<4;d2++){
+    var line=box(g,0.16,0.012,0.02,0,0.555,0,choc);
+    line.rotation.y=d2*Math.PI/4; line.castShadow=false;
+  }
+  var cup=cyl(g,0.175,0.125,0.52,0,0.27,0,plasticMat,30);
+  cup.castShadow=false; cup.renderOrder=4;
+  var rim2=new THREE.Mesh(new THREE.TorusGeometry(0.175,0.012,8,36),plasticMat);
+  rim2.rotation.x=Math.PI/2; rim2.position.y=0.53; rim2.renderOrder=4; g.add(rim2);
+  var logoTex=canvasTex(300,300,function(c,w,h){
+    c.clearRect(0,0,w,h);
+    c.fillStyle="#17452c";
+    c.beginPath(); c.arc(150,150,142,0,Math.PI*2); c.fill();
+    c.strokeStyle="#f0c169"; c.lineWidth=5;
+    c.beginPath(); c.arc(150,150,132,0,Math.PI*2); c.stroke();
+    c.fillStyle="#ffffff";
+    c.beginPath(); c.arc(112,102,34,0,Math.PI*2); c.arc(150,84,40,0,Math.PI*2); c.arc(188,102,34,0,Math.PI*2); c.fill();
+    c.fillRect(104,108,92,26);
+    c.beginPath(); c.arc(150,168,36,0,Math.PI*2); c.fill();
+    c.fillStyle="#17452c";
+    c.beginPath(); c.arc(136,162,5,0,Math.PI*2); c.arc(164,162,5,0,Math.PI*2); c.fill();
+    c.strokeStyle="#17452c"; c.lineWidth=5;
+    c.beginPath(); c.arc(150,176,15,0.25,Math.PI-0.25); c.stroke();
+    c.fillStyle="#ffffff";
+    c.beginPath(); c.moveTo(102,262); c.quadraticCurveTo(150,202,198,262); c.closePath(); c.fill();
+    c.fillStyle="#f0c169"; c.font="700 24px Georgia,serif"; c.textAlign="center";
+    c.fillText("GREEN CANDLE",150,286);
+  });
+  var logo=new THREE.Mesh(new THREE.CircleGeometry(0.105,32),
+    new THREE.MeshStandardMaterial({map:logoTex,transparent:true,roughness:0.6}));
+  logo.position.set(0,0.26,0.163); logo.rotation.x=0.1; logo.renderOrder=5; g.add(logo);
+  drinks.push({group:g,x:x});
+})();
+
+/* 4 — Masala Chai */
+var steamSprites=[];
+(function(){
+  var x=1.8, z=-6.98;
+  cyl(counter,0.32,0.3,0.035,x,counterTopY+0.018,z,M.wood,32);
+  var g=new THREE.Group(); g.position.set(x,counterTopY+0.035,z); g.scale.setScalar(1.12); counter.add(g);
+  cyl(g,0.2,0.15,0.035,0,0.018,0,M.cream,30);
+  cyl(g,0.165,0.105,0.4,0,0.235,0,M.terracotta,30);
+  var rim3=new THREE.Mesh(new THREE.TorusGeometry(0.165,0.02,10,36),std(0xbf6c3c,0.85));
+  rim3.rotation.x=Math.PI/2; rim3.position.y=0.435; rim3.castShadow=true; g.add(rim3);
+  cyl(g,0.15,0.15,0.02,0,0.425,0,std(0xa85b26,0.18,0,{emissive:0x4a2408,emissiveIntensity:0.35}),30);
+  sph(g,0.07,0.03,0.44,0.02,std(0xc47a38,0.4),1,0.22,1);
+  var biscuit=box(g,0.2,0.26,0.035,0.24,0.16,0.1,std(0xd8a85e,0.85));
+  biscuit.rotation.z=-0.5; biscuit.rotation.y=0.4;
+  for(var i=0;i<(isMobile?9:14);i++){
+    var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xffffff,transparent:true,opacity:0.32,depthWrite:false}));
+    sp.position.set((Math.random()-0.5)*0.12,0.5+Math.random()*0.55,(Math.random()-0.5)*0.12);
+    var sc=0.16+Math.random()*0.2; sp.scale.set(sc,sc*1.5,1);
+    sp.userData.phase=Math.random();
+    g.add(sp); steamSprites.push(sp);
+  }
+  drinks.push({group:g,x:x});
+})();
+
+var ring=new THREE.Mesh(new THREE.TorusGeometry(0.34,0.022,10,48),
+  new THREE.MeshStandardMaterial({color:0xf0c169,emissive:0xffa63e,emissiveIntensity:2.4,transparent:true,opacity:0}));
+ring.rotation.x=Math.PI/2;
+ring.position.set(drinks[0].x,counterTopY+0.055,-6.98);
+counter.add(ring);
+var ringGlow=glow(counter,drinks[0].x,counterTopY+0.32,-6.88,1.25,0);
+
+/* booking desk props */
+(function(){
+  var g=new THREE.Group(); g.position.set(3.35,0,-6.7); cafe.add(g);
+  box(g,1.15,1.05,0.75,0,0.53,0,M.darkWood);
+  box(g,1.28,0.06,0.86,0,1.09,0,M.wood);
+  var book=box(g,0.52,0.045,0.38,-0.12,1.15,0.05,M.cream); book.rotation.y=0.25;
+  var page=box(g,0.46,0.02,0.32,-0.12,1.18,0.05,std(0xffffff,0.9)); page.rotation.y=0.25;
+  cyl(g,0.05,0.09,0.06,0.38,1.15,-0.18,M.brass,18);
+  cyl(g,0.018,0.018,0.42,0.38,1.38,-0.18,M.brass,10);
+  cyl(g,0.07,0.19,0.2,0.38,1.66,-0.18,std(0x1d4a30,0.45,0.35),24);
+  sph(g,0.06,0.38,1.56,-0.18,bulbMat);
+  glow(g,0.38,1.56,-0.1,0.95,0.55);
+})();
+
+/* ---------- Character: young café owner ---------- */
+var owner=new THREE.Group();
+owner.position.set(1.45,0,0.85); owner.rotation.y=-0.12; scene.add(owner);
+var waveArm;
+(function(){
+  [-0.11,0.11].forEach(function(x){
+    cyl(owner,0.085,0.07,0.82,x,0.45,0,M.jeans,14);
+    box(owner,0.13,0.08,0.3,x,0.04,0.06,std(0xf2ede2,0.7));
+  });
+  var torso=cyl(owner,0.21,0.26,0.68,0,1.2,0,M.shirt,20); torso.scale.z=0.78;
+  box(owner,0.36,0.52,0.045,0,1.13,0.185,std(0xf0e3c2,0.9));
+  box(owner,0.38,0.07,0.05,0,1.42,0.17,std(0xd8c9a8,0.9));
+  sph(owner,0.2,0,1.52,0,M.shirt,1.25,0.55,0.8);
+  var armL=new THREE.Group(); armL.position.set(-0.27,1.48,0); owner.add(armL);
+  cyl(armL,0.065,0.055,0.62,0,-0.3,0,M.shirt,14);
+  sph(armL,0.07,0,-0.66,0.02,M.skin,0.85,1.15,0.85);
+  armL.rotation.z=0.16;
+  waveArm=new THREE.Group();
+  waveArm.position.set(0.27,1.48,0); owner.add(waveArm);
+  cyl(waveArm,0.065,0.055,0.6,0,0.28,0,M.shirt,14);
+  sph(waveArm,0.072,0,0.64,0.02,M.skin,0.85,1.2,0.85);
+  waveArm.rotation.z=-0.5;
+  cyl(owner,0.07,0.085,0.14,0,1.66,0,M.skin,14);
+  sph(owner,0.185,0,1.88,0,M.skin,0.92,1.08,0.98);
+  sph(owner,0.19,0,1.97,-0.025,M.hair,0.95,0.78,1);
+  sph(owner,0.15,0,1.76,0.09,std(0x2a2019,0.9),0.95,0.72,0.72);
+  sph(owner,0.032,-0.065,1.9,0.165,std(0x171310,0.5));
+  sph(owner,0.032,0.065,1.9,0.165,std(0x171310,0.5));
+  box(owner,0.075,0.018,0.02,-0.065,1.975,0.17,M.hair);
+  box(owner,0.075,0.018,0.02,0.065,1.975,0.17,M.hair);
+  sph(owner,0.035,0,1.845,0.18,M.skin,0.8,1.1,0.8);
+  var smile=new THREE.Mesh(new THREE.TorusGeometry(0.055,0.011,8,20,Math.PI),std(0x7a4630,0.7));
+  smile.position.set(0,1.80,0.205); smile.rotation.z=Math.PI; owner.add(smile);
+  sph(owner,0.045,-0.175,1.88,0,M.skin,0.5,0.8,0.7);
+  sph(owner,0.045,0.175,1.88,0,M.skin,0.5,0.8,0.7);
+})();
+
+/* ---------- Camera path ---------- */
+var keys=[
+  {p:0.00,pos:[0,1.85,9.6], look:[0,1.75,0]},
+  {p:0.13,pos:[0,1.72,5.2], look:[0,1.6,-1.5]},
+  {p:0.26,pos:[0,1.8,-0.6], look:[0,1.45,-7]},
+  {p:0.37,pos:[0,1.82,-3.9],look:[0,1.5,-7]},
+  {p:0.47,pos:[-1.55,1.78,-5.72],look:[-1.8,1.68,-6.98]},
+  {p:0.59,pos:[-0.52,1.78,-5.72],look:[-0.6,1.68,-6.98]},
+  {p:0.71,pos:[0.52,1.78,-5.72], look:[0.6,1.68,-6.98]},
+  {p:0.83,pos:[1.55,1.74,-5.78], look:[1.8,1.62,-6.98]},
+  {p:0.93,pos:[0.7,1.88,-4.15],look:[1.35,1.4,-7]},
+  {p:1.00,pos:[0.85,1.9,-4.0], look:[1.45,1.38,-7]}
+];
+function smoother(t){ return t*t*t*(t*(t*6-15)+10); }
+function lerp(a,b,t){ return a+(b-a)*t; }
+var camPos=new THREE.Vector3(), camLook=new THREE.Vector3();
+function setCamera(p,time){
+  var a=keys[0], b=keys[keys.length-1];
+  for(var i=0;i<keys.length-1;i++){
+    if(p>=keys[i].p && p<=keys[i+1].p){ a=keys[i]; b=keys[i+1]; break; }
+  }
+  var t=(b.p===a.p)?0:smoother(Math.min(1,Math.max(0,(p-a.p)/(b.p-a.p))));
+  camPos.set(lerp(a.pos[0],b.pos[0],t),lerp(a.pos[1],b.pos[1],t),lerp(a.pos[2],b.pos[2],t));
+  camLook.set(lerp(a.look[0],b.look[0],t),lerp(a.look[1],b.look[1],t),lerp(a.look[2],b.look[2],t));
+  if(!reduced){
+    camPos.y+=Math.sin(time*0.7)*0.012;
+    camPos.x+=Math.sin(time*0.45)*0.01;
+  }
+  camera.position.copy(camPos);
+  camera.lookAt(camLook);
+}
+
+var drinkInfo=[
+  {no:"01 · From the counter",name:"Iced Lemon Soda",sub:"Tall glass mug, lemon slice, striped straw"},
+  {no:"02 · From the counter",name:"Mint Mojito",sub:"Fresh mint, lime and soda over ice"},
+  {no:"03 · From the counter",name:"Cold Coffee",sub:"Blended thick, chocolate drizzle, café cup"},
+  {no:"04 · From the counter",name:"Masala Chai",sub:"Hot kulhad chai, made fresh"}
+];
+var labelEl=document.getElementById("drinkLabel");
+var labelNo=document.getElementById("drinkNo");
+var labelName=document.getElementById("drinkName");
+var labelSub=document.getElementById("drinkSub");
+var currentDrink=-1;
+var cards=[document.getElementById("card1"),document.getElementById("card2"),null,document.getElementById("card4")];
+var dots=document.querySelectorAll("#dots span");
+var progressBar=document.getElementById("progress");
+var progress=0;
+
+function applyProgress(p){
+  progress=p;
+  progressBar.style.width=(p*100)+"%";
+  var stage = p<0.19?0 : p<0.40?1 : p<0.895?2 : 3;
+  cards.forEach(function(c,i){ if(c) c.classList.toggle("on", i===stage); });
+  dots.forEach(function(d,i){ d.classList.toggle("on", i===stage); });
+  var di=-1;
+  if(p>=0.425&&p<0.535) di=0;
+  else if(p>=0.535&&p<0.655) di=1;
+  else if(p>=0.655&&p<0.775) di=2;
+  else if(p>=0.775&&p<0.895) di=3;
+  if(di!==currentDrink){
+    currentDrink=di;
+    if(di>=0){
+      labelNo.textContent=drinkInfo[di].no;
+      labelName.textContent=drinkInfo[di].name;
+      labelSub.textContent=drinkInfo[di].sub;
+    }
+  }
+  labelEl.classList.toggle("on", di>=0);
+  var ringTarget = di>=0?1:0;
+  ring.material.opacity += (ringTarget-ring.material.opacity)*0.18;
+  ringGlow.material.opacity = ring.material.opacity*0.55;
+  if(di>=0){
+    ring.position.x += (drinks[di].x-ring.position.x)*0.16;
+    ringGlow.position.x = ring.position.x;
+    activeLight.position.x += (drinks[di].x-activeLight.position.x)*0.16;
+  }
+}
+
+if(reduced){
+  applyProgress(0.59);
+  cards.forEach(function(c){ if(c) c.classList.add("on"); });
+  labelEl.classList.remove("on");
+}else if(window.gsap && window.ScrollTrigger){
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.create({
+    trigger:"#spacer", start:"top top", end:"bottom bottom", scrub:0.6,
+    onUpdate:function(self){ applyProgress(self.progress); }
+  });
+  applyProgress(0);
+}else{
+  var onScroll=function(){
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    applyProgress(max>0?Math.min(1,Math.max(0,window.scrollY/max)):0);
+  };
+  window.addEventListener("scroll",onScroll,{passive:true});
+  onScroll();
+}
+
+/* ---------- Render loop ---------- */
+var visible=true;
+document.addEventListener("visibilitychange",function(){ visible=!document.hidden; });
+var clock=new THREE.Clock();
+function animate(){
+  requestAnimationFrame(animate);
+  if(!visible) return;
+  var t=clock.getElapsedTime();
+  setCamera(reduced?0.59:progress,t);
+  if(!reduced){
+    waveArm.rotation.z=-0.5+Math.sin(t*2.6)*0.34;
+    owner.position.y=Math.sin(t*1.6)*0.012;
+    pendants.forEach(function(pg,i){ pg.rotation.z=Math.sin(t*0.8+i*1.7)*0.022; });
+    bulbMat.emissiveIntensity=2.05+Math.sin(t*7.3)*0.28;
+    ring.scale.setScalar(1+Math.sin(t*3.2)*0.045);
+    steamSprites.forEach(function(sp){
+      var ph=(t*0.16+sp.userData.phase)%1;
+      sp.position.y=0.5+ph*0.62;
+      sp.position.x=Math.sin((ph*5)+sp.userData.phase*9)*0.045;
+      sp.material.opacity=0.36*Math.sin(ph*Math.PI);
+      var sc=0.15+ph*0.3; sp.scale.set(sc,sc*1.55,1);
+    });
+  }
+  renderer.render(scene,camera);
+}
+animate();
+
+window.addEventListener("resize",function(){
+  camera.aspect=window.innerWidth/window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth,window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,isMobile?1.5:2));
+});
+})();
+</script>
+</body>
+</html>
