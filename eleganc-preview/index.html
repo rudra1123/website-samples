@@ -861,7 +861,7 @@ svg{max-width:100%}
     <p class="breadcrumb"><a href="#" onclick="showView('product');return false;">Home</a><span>/</span><a href="#" onclick="showView('quote1');return false;">Get a Quote</a><span>/</span>Indicative Estimate</p>
     <p class="eyebrow">Estimate Preview</p>
     <h1>Your indicative <em>estimate.</em></h1>
-    <p class="lead">This is only a preview. No enquiry has been sent. In the full version, the buyer can forward this estimate to their manager for approval.</p>
+    <p class="lead">This is only a preview. No enquiry has been sent. You can download the estimate as a PDF and forward it for approval.</p>
     <div class="estimate-doc">
       <span class="demo-tag">Demo values — not EMS prices</span>
       <div class="est-head">
@@ -900,7 +900,7 @@ svg{max-width:100%}
     </div>
     <div class="form-actions">
       <button class="back-link" type="button" onclick="showView('quote2')">← Edit details</button>
-      <button class="btn" type="button" disabled title="Available in the full version">Download PDF (available in full version)</button>
+      <button class="btn" type="button" onclick="downloadEstimatePdf()">Download PDF</button>
       <a class="btn btn-outline" href="https://wa.me/917290058355?text=Hello%20Eleganc%2C%20I%20would%20like%20a%20quote%20for%20the%20WS-09%20four-seat%20workstation%20pod." target="_blank" rel="noopener">Discuss on WhatsApp</a>
     </div>
     <p class="small-note">Design preview by Rudra Pratap Singh. Demo prices are used in this preview only. They are not Eleganc prices.</p>
@@ -1202,6 +1202,343 @@ function renderEstimate() {
     "<div><span>GST @ 18%</span><span>" + inr(calc.gst) + "</span></div>" +
     "<div class='grand'><span>Total</span><span id='estGrandTotal' data-total='" + calc.total + "'>" + inr(calc.total) + "</span></div>";
 }
+
+/* ===== Estimate PDF download (added) =====
+   The PDF is built by hand in the browser from the estimate data.
+   No library, backend or network call is used, and no enquiry is sent. */
+function pdfSafeText(s) {
+  s = String(s === null || s === undefined ? "" : s);
+  s = s.replace(/₹/g, "Rs ")
+       .replace(/[–—]/g, "-")
+       .replace(/[‘’]/g, "'")
+       .replace(/[“”]/g, '"')
+       .replace(/•/g, "-")
+       .replace(/…/g, "...")
+       .replace(/ /g, " ");
+  var out = "";
+  for (var i = 0; i < s.length; i++) {
+    var code = s.charCodeAt(i);
+    if (code < 32 || code === 127) out += " ";
+    else if (code <= 255) out += s.charAt(i);
+    else out += "?";
+  }
+  return out;
+}
+function pdfEscapeText(s) {
+  return pdfSafeText(s).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+}
+function pdfFormatIndian(n) {
+  var num = Math.round(Number(n) || 0);
+  var sign = num < 0 ? "-" : "";
+  var digits = String(Math.abs(num));
+  if (digits.length <= 3) return sign + digits;
+  var last3 = digits.slice(-3);
+  var rest = digits.slice(0, -3);
+  var parts = [];
+  while (rest.length > 2) {
+    parts.unshift(rest.slice(-2));
+    rest = rest.slice(0, -2);
+  }
+  if (rest) parts.unshift(rest);
+  return sign + parts.join(",") + "," + last3;
+}
+function pdfMoney(n) { return "Rs " + pdfFormatIndian(n); }
+function pdfTextWidth(s, font, size) {
+  s = pdfSafeText(s);
+  var units = 0;
+  for (var i = 0; i < s.length; i++) {
+    var c = s.charAt(i);
+    if (c === " ") units += 278;
+    else if ("iljI.,:;'|!".indexOf(c) >= 0) units += 278;
+    else if ("mwMW".indexOf(c) >= 0) units += 889;
+    else if (c >= "0" && c <= "9") units += 556;
+    else if (c >= "A" && c <= "Z") units += 667;
+    else if ("-()/".indexOf(c) >= 0) units += 333;
+    else if (c === "@") units += 1015;
+    else units += 556;
+  }
+  if (font === "F2") units *= 1.03;
+  return units / 1000 * size;
+}
+function pdfWrapText(s, maxWidth, font, size) {
+  var words = pdfSafeText(s).replace(/\s+/g, " ").trim().split(" ");
+  var lines = [];
+  var line = "";
+  function pushLongWord(word) {
+    var chunk = "";
+    for (var i = 0; i < word.length; i++) {
+      var next = chunk + word.charAt(i);
+      if (chunk && pdfTextWidth(next, font, size) > maxWidth) {
+        lines.push(chunk);
+        chunk = word.charAt(i);
+      } else {
+        chunk = next;
+      }
+    }
+    return chunk;
+  }
+  words.forEach(function (word) {
+    if (!word) return;
+    if (pdfTextWidth(word, font, size) > maxWidth) {
+      if (line) { lines.push(line); line = ""; }
+      line = pushLongWord(word);
+      return;
+    }
+    var trial = line ? line + " " + word : word;
+    if (line && pdfTextWidth(trial, font, size) > maxWidth) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = trial;
+    }
+  });
+  if (line || !lines.length) lines.push(line);
+  return lines;
+}
+function buildEstimatePdf(d) {
+  var pageW = 595.28, pageH = 841.89, margin = 48;
+  var contentW = pageW - margin * 2;
+  var right = pageW - margin;
+  var green = "0.07 0.23 0.16";
+  var rust = "0.72 0.32 0.12";
+  var ink = "0.16 0.18 0.16";
+  var muted = "0.38 0.42 0.39";
+  var light = "0.96 0.93 0.87";
+  var hairline = "0.82 0.78 0.70";
+  var pages = [];
+  var ops = null;
+  var y = 0;
+
+  function num(n) { return Number(n).toFixed(2); }
+  function drawText(x, yy, text, font, size, color) {
+    ops.push("BT /" + font + " " + size + " Tf " + color + " rg " +
+      num(x) + " " + num(yy) + " Td (" + pdfEscapeText(text) + ") Tj ET");
+  }
+  function drawRight(x, yy, text, font, size, color) {
+    drawText(x - pdfTextWidth(text, font, size), yy, text, font, size, color);
+  }
+  function drawRule(x1, yy, x2, color, width) {
+    ops.push(color + " RG " + width + " w " + num(x1) + " " + num(yy) +
+      " m " + num(x2) + " " + num(yy) + " l S");
+  }
+  function drawRect(x, yy, w, h, color) {
+    ops.push(color + " rg " + num(x) + " " + num(yy) + " " + num(w) + " " + num(h) + " re f");
+  }
+  function addPage() {
+    ops = [];
+    pages.push(ops);
+    y = pageH - margin;
+    if (pages.length > 1) {
+      drawText(margin, y, "Eleganc Modular System Pvt Ltd", "F2", 10, green);
+      drawRight(right, y, d.reference, "F1", 9, muted);
+      y -= 14;
+      drawRule(margin, y, right, hairline, 0.7);
+      y -= 24;
+    }
+  }
+  function ensure(height) {
+    if (y - height < margin + 26) addPage();
+  }
+  function wrapped(x, text, maxWidth, font, size, color, leading) {
+    var lines = pdfWrapText(text, maxWidth, font, size);
+    lines.forEach(function (line) {
+      ensure(leading);
+      drawText(x, y, line, font, size, color);
+      y -= leading;
+    });
+  }
+  function sectionHeading(text) {
+    ensure(30);
+    drawText(margin, y, text, "F2", 9, rust);
+    y -= 17;
+  }
+
+  addPage();
+  drawRect(margin, y + 8, contentW, 2.5, rust);
+  y -= 10;
+  drawText(margin, y, "Eleganc Modular System Pvt Ltd", "F2", 17, green);
+  y -= 20;
+  drawText(margin, y, "Design preview by Rudra Pratap Singh", "F1", 9.5, muted);
+  y -= 34;
+  drawText(margin, y, "Indicative Estimate - Not a Final Quotation", "F2", 15, ink);
+  y -= 22;
+  drawText(margin, y, "Reference: " + d.reference, "F1", 10, muted);
+  drawRight(right, y, "Date: " + d.date, "F1", 10, muted);
+  y -= 14;
+  drawRule(margin, y, right, hairline, 0.7);
+  y -= 28;
+
+  sectionHeading("PREPARED FOR");
+  wrapped(margin, d.name, contentW, "F2", 11.5, ink, 15);
+  if (d.company) wrapped(margin, d.company, contentW, "F1", 10.5, ink, 14);
+  wrapped(margin, d.phone, contentW, "F1", 10.5, ink, 14);
+  if (d.email) wrapped(margin, d.email, contentW, "F1", 10.5, ink, 14);
+  wrapped(margin, "Delivery: " + d.location, contentW, "F1", 10.5, ink, 14);
+  if (d.timeline) wrapped(margin, "Timeline: " + d.timeline, contentW, "F1", 10.5, ink, 14);
+  if (d.budget) wrapped(margin, "Budget: " + d.budget, contentW, "F1", 10.5, ink, 14);
+  y -= 10;
+
+  sectionHeading("PRODUCT");
+  wrapped(margin, "WS-09 - Four-seat workstation pod", contentW, "F2", 11.5, ink, 15);
+  wrapped(margin, d.config + " | " + d.finish + " | " + d.storage, contentW, "F1", 10.5, ink, 14);
+  wrapped(margin, "Quantity: " + d.qty + (d.qty === 1 ? " unit" : " units"), contentW, "F1", 10.5, ink, 14);
+  if (d.requirements) wrapped(margin, "Requirements: " + d.requirements, contentW, "F1", 10.5, ink, 14);
+  y -= 14;
+
+  var qtyRight = margin + 300;
+  var unitRight = margin + 398;
+  ensure(70);
+  drawRect(margin, y - 20, contentW, 24, light);
+  drawText(margin + 8, y - 12, "Item", "F2", 9.5, green);
+  drawRight(qtyRight, y - 12, "Qty", "F2", 9.5, green);
+  drawRight(unitRight, y - 12, "Unit price", "F2", 9.5, green);
+  drawRight(right - 8, y - 12, "Amount", "F2", 9.5, green);
+  y -= 42;
+
+  function itemRow(item, sub, qty, unit, amount) {
+    var itemLines = pdfWrapText(item, 252, "F2", 10.5);
+    var subLines = sub ? pdfWrapText(sub, 252, "F1", 9) : [];
+    var height = itemLines.length * 14 + subLines.length * 12 + 12;
+    ensure(height);
+    var rowY = y;
+    itemLines.forEach(function (line) {
+      drawText(margin + 8, y, line, "F2", 10.5, ink);
+      y -= 14;
+    });
+    subLines.forEach(function (line) {
+      drawText(margin + 8, y, line, "F1", 9, muted);
+      y -= 12;
+    });
+    drawRight(qtyRight, rowY, String(qty), "F1", 10.5, ink);
+    drawRight(unitRight, rowY, pdfMoney(unit), "F1", 10.5, ink);
+    drawRight(right - 8, rowY, pdfMoney(amount), "F1", 10.5, ink);
+    y -= 6;
+    drawRule(margin, y, right, hairline, 0.6);
+    y -= 18;
+  }
+
+  itemRow("Four-seat workstation pod (WS-09)", d.config + " | " + d.finish,
+    d.qty, d.unitPrice, d.unitPrice * d.qty);
+  if (d.withStorage) {
+    itemRow("Pedestal storage", "For each workstation",
+      d.qty, d.storagePrice, d.storagePrice * d.qty);
+  }
+
+  var totalLabelX = margin + 292;
+  function totalRow(label, amount, bold, size) {
+    ensure(22);
+    drawText(totalLabelX, y, label, bold ? "F2" : "F1", size, bold ? green : ink);
+    drawRight(right - 8, y, pdfMoney(amount), bold ? "F2" : "F1", size, bold ? green : ink);
+    y -= bold ? 24 : 19;
+  }
+  totalRow("Subtotal (items)", d.calc.items, false, 10.5);
+  totalRow("Transport (flat)", d.calc.transport, false, 10.5);
+  totalRow("GST @ 18%", d.calc.gst, false, 10.5);
+  ensure(34);
+  drawRule(totalLabelX, y + 8, right, rust, 1.1);
+  y -= 8;
+  totalRow("Total", d.calc.total, true, 13);
+  y -= 12;
+
+  sectionHeading("PLEASE NOTE");
+  wrapped(margin, "Prices shown are demo values for this preview. They are not Eleganc prices.",
+    contentW, "F1", 10, ink, 14);
+  y -= 4;
+  wrapped(margin, "Indicative Estimate - Not a Final Quotation.", contentW, "F2", 10, ink, 14);
+  wrapped(margin, "Final pricing is subject to approved rates, GST, transport charges and confirmation by EMS.",
+    contentW, "F1", 10, ink, 14);
+
+  pages.forEach(function (pageOps, index) {
+    ops = pageOps;
+    drawRule(margin, 42, right, hairline, 0.6);
+    drawText(margin, 30, "Design preview by Rudra Pratap Singh", "F1", 8, muted);
+    drawRight(right, 30, "Page " + (index + 1) + " of " + pages.length, "F1", 8, muted);
+  });
+
+  var objects = [];
+  objects[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+  var kids = [];
+  pages.forEach(function (_, index) { kids.push((6 + index * 2) + " 0 R"); });
+  objects[2] = "<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + pages.length + " >>";
+  objects[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
+  objects[4] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
+  objects[5] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>";
+  pages.forEach(function (pageOps, index) {
+    var pageId = 6 + index * 2;
+    var contentId = pageId + 1;
+    var stream = pageOps.join("\n");
+    objects[pageId] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + num(pageW) + " " + num(pageH) +
+      "] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents " + contentId + " 0 R >>";
+    objects[contentId] = "<< /Length " + stream.length + " >>\nstream\n" + stream + "\nendstream";
+  });
+
+  var pdf = "%PDF-1.4\n%\xE2\xE3\xCF\xD3\n";
+  var offsets = [0];
+  for (var id = 1; id < objects.length; id++) {
+    offsets[id] = pdf.length;
+    pdf += id + " 0 obj\n" + objects[id] + "\nendobj\n";
+  }
+  var xrefAt = pdf.length;
+  pdf += "xref\n0 " + objects.length + "\n";
+  pdf += "0000000000 65535 f \n";
+  for (var n = 1; n < objects.length; n++) {
+    pdf += ("0000000000" + offsets[n]).slice(-10) + " 00000 n \n";
+  }
+  pdf += "trailer\n<< /Size " + objects.length + " /Root 1 0 R >>\nstartxref\n" + xrefAt + "\n%%EOF";
+
+  var bytes = new Uint8Array(pdf.length);
+  for (var b = 0; b < pdf.length; b++) bytes[b] = pdf.charCodeAt(b) & 255;
+  return bytes;
+}
+function downloadEstimatePdf() {
+  try {
+    var s = currentSelection();
+    var calc = calcEstimate(s.qty, s.withStorage);
+    var reference = document.getElementById("estRef").textContent.trim() || "EMS-PREVIEW";
+    var date = document.getElementById("estDate").textContent.trim() ||
+      new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+    var bytes = buildEstimatePdf({
+      reference: reference,
+      date: date,
+      name: document.getElementById("cName").value.trim(),
+      company: document.getElementById("cCompany").value.trim(),
+      phone: document.getElementById("cPhone").value.trim(),
+      email: document.getElementById("cEmail").value.trim(),
+      location: document.getElementById("cLocation").value.trim(),
+      timeline: document.getElementById("cTimeline").value,
+      budget: document.getElementById("cBudget").value,
+      config: s.config,
+      finish: s.finish,
+      storage: s.storage,
+      withStorage: s.withStorage,
+      qty: s.qty,
+      requirements: s.requirements,
+      unitPrice: DEMO.unit,
+      storagePrice: DEMO.storage,
+      calc: calc
+    });
+    var blob = new Blob([bytes], { type: "application/pdf" });
+    var url = URL.createObjectURL(blob);
+    var filename = "Eleganc-Estimate-" + reference.replace(/[^A-Za-z0-9-]+/g, "-") + ".pdf";
+    var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (isIOS) {
+      var win = window.open(url, "_blank");
+      if (!win) window.location.href = url;
+    } else {
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+    setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+  } catch (err) {
+    alert("The PDF could not be created in this browser. Please try another browser.");
+  }
+}
+/* End estimate PDF download */
 
 /* ===== Light premium animation (added) ===== */
 var prefersReducedMotion = !!(window.matchMedia &&
