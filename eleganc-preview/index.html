@@ -1389,8 +1389,6 @@ function buildEstimatePdf(d) {
   y -= 20;
   drawText(margin, y, "Estimated amount: " + pdfMoney(d.calc.total), "F2", 13, green);
   y -= 18;
-  wrapped(margin, "This is a preliminary estimate, not a final quotation, invoice, or payment request.",
-    contentW, "F1", 10, ink, 14);
   wrapped(margin, "Indicative Estimate - Not a Final Quotation", contentW, "F2", 9.5, muted, 13);
   y -= 5;
   drawText(margin, y, "Reference: " + d.reference, "F2", 10.5, ink);
@@ -1479,8 +1477,7 @@ function buildEstimatePdf(d) {
   wrapped(margin, "Sample/Indicative Rates: prices shown are demo values for this preview. They are not Eleganc prices.",
     contentW, "F1", 10, ink, 12.5);
   y -= 2;
-  wrapped(margin, "Indicative Estimate - Not a Final Quotation.", contentW, "F2", 10, ink, 12.5);
-  wrapped(margin, "Final pricing is subject to approved rates, GST, transport charges and confirmation by EMS.",
+  wrapped(margin, "This is a preliminary estimate, not a final quotation, invoice, or payment request.",
     contentW, "F1", 10, ink, 12.5);
 
   pages.forEach(function (pageOps, index) {
