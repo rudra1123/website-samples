@@ -866,8 +866,13 @@ svg{max-width:100%}
       <span class="demo-tag">Demo values — not EMS prices</span>
       <div class="est-head">
         <div>
-          <p class="est-title">Indicative Estimate – Not a Final Quotation</p>
+          <p style="color:var(--rust);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase">EMS — Eleganc Modular System</p>
+          <p class="est-title">Indicative Price Estimate</p>
           <p style="color:var(--muted);font-size:14.5px;margin-top:6px">Eleganc Modular System Pvt Ltd · Greater Noida</p>
+          <p style="font-size:15px;margin-top:14px"><strong>For discussion purposes only · Not a Tax Invoice</strong></p>
+          <p style="font-size:19px;margin-top:10px"><strong>Estimated amount: <span id="estAmountHeadline">—</span></strong></p>
+          <p style="color:var(--ink2);font-size:14.5px;line-height:1.6;margin-top:8px">This is a preliminary estimate, not a final quotation, invoice, or payment request.</p>
+          <p style="color:var(--muted);font-size:13.5px;margin-top:8px">Indicative Estimate – Not a Final Quotation</p>
         </div>
         <div class="est-meta">
           <p>Reference: <strong id="estRef">EMS-PREVIEW-0000</strong></p>
@@ -884,6 +889,7 @@ svg{max-width:100%}
           <p id="estProduct">WS-09 — Four-seat workstation pod</p>
         </div>
       </div>
+      <p style="margin-top:24px"><span class="demo-tag" style="margin:0">Sample/Indicative Rates</span></p>
       <div style="overflow-x:auto">
       <table class="est">
         <thead>
@@ -894,8 +900,11 @@ svg{max-width:100%}
       </div>
       <div class="est-totals" id="estTotals"></div>
       <div class="est-note">
+        <strong>Important Disclaimer</strong><br>
+        Prices are indicative and subject to confirmation of approved rates, final specifications, GST, transportation and other applicable charges. Final quotation will be shared by EMS after reviewing the requirements.<br><br>
         <strong>Indicative Estimate – Not a Final Quotation.</strong><br>
-        Final pricing is subject to approved rates, GST, transport charges and confirmation by EMS.
+        Final pricing is subject to approved rates, GST, transport charges and confirmation by EMS.<br><br>
+        <strong>NOT VALID FOR PAYMENT OR TAX CLAIM</strong>
       </div>
     </div>
     <div class="form-actions">
@@ -1196,11 +1205,12 @@ function renderEstimate() {
   }
   document.getElementById("estRows").innerHTML = rows;
 
+  document.getElementById("estAmountHeadline").textContent = inr(calc.total);
   document.getElementById("estTotals").innerHTML =
     "<div><span>Subtotal (items)</span><span>" + inr(calc.items) + "</span></div>" +
     "<div><span>Transport (flat)</span><span>" + inr(calc.transport) + "</span></div>" +
-    "<div><span>GST @ 18%</span><span>" + inr(calc.gst) + "</span></div>" +
-    "<div class='grand'><span>Total</span><span id='estGrandTotal' data-total='" + calc.total + "'>" + inr(calc.total) + "</span></div>";
+    "<div><span>GST @ 18% (indicative)</span><span>" + inr(calc.gst) + "</span></div>" +
+    "<div class='grand'><span>Estimated amount</span><span id='estGrandTotal' data-total='" + calc.total + "'>" + inr(calc.total) + "</span></div>";
 }
 
 /* ===== Estimate PDF download (added) =====
@@ -1324,12 +1334,25 @@ function buildEstimatePdf(d) {
   function drawRect(x, yy, w, h, color) {
     ops.push(color + " rg " + num(x) + " " + num(yy) + " " + num(w) + " " + num(h) + " re f");
   }
+  function drawWatermark() {
+    var text = "INDICATIVE ESTIMATE - NOT VALID FOR PAYMENT";
+    var size = 24;
+    var angle = 35 * Math.PI / 180;
+    var cos = Math.cos(angle), sin = Math.sin(angle);
+    var halfWidth = pdfTextWidth(text, "F2", size) / 2;
+    var x = pageW / 2 - halfWidth * cos;
+    var yy = pageH / 2 - halfWidth * sin;
+    ops.push("BT /F2 " + size + " Tf 0.84 0.84 0.84 rg " +
+      num(cos) + " " + num(sin) + " " + num(-sin) + " " + num(cos) + " " +
+      num(x) + " " + num(yy) + " Tm (" + pdfEscapeText(text) + ") Tj ET");
+  }
   function addPage() {
     ops = [];
     pages.push(ops);
+    drawWatermark();
     y = pageH - margin;
     if (pages.length > 1) {
-      drawText(margin, y, "Eleganc Modular System Pvt Ltd", "F2", 10, green);
+      drawText(margin, y, "EMS - Eleganc Modular System", "F2", 10, green);
       drawRight(right, y, d.reference, "F1", 9, muted);
       y -= 14;
       drawRule(margin, y, right, hairline, 0.7);
@@ -1337,7 +1360,7 @@ function buildEstimatePdf(d) {
     }
   }
   function ensure(height) {
-    if (y - height < margin + 26) addPage();
+    if (y - height < margin + 42) addPage();
   }
   function wrapped(x, text, maxWidth, font, size, color, leading) {
     var lines = pdfWrapText(text, maxWidth, font, size);
@@ -1350,23 +1373,31 @@ function buildEstimatePdf(d) {
   function sectionHeading(text) {
     ensure(30);
     drawText(margin, y, text, "F2", 9, rust);
-    y -= 17;
+    y -= 15;
   }
 
   addPage();
   drawRect(margin, y + 8, contentW, 2.5, rust);
   y -= 10;
-  drawText(margin, y, "Eleganc Modular System Pvt Ltd", "F2", 17, green);
+  drawText(margin, y, "EMS - Eleganc Modular System", "F2", 17, green);
   y -= 20;
-  drawText(margin, y, "Design preview by Rudra Pratap Singh", "F1", 9.5, muted);
-  y -= 34;
-  drawText(margin, y, "Indicative Estimate - Not a Final Quotation", "F2", 15, ink);
-  y -= 22;
-  drawText(margin, y, "Reference: " + d.reference, "F1", 10, muted);
-  drawRight(right, y, "Date: " + d.date, "F1", 10, muted);
+  drawText(margin, y, "Eleganc Modular System Pvt Ltd | Greater Noida | Design preview by Rudra Pratap Singh", "F1", 9, muted);
+  y -= 26;
+  drawText(margin, y, "Indicative Price Estimate", "F2", 15, ink);
+  y -= 20;
+  drawText(margin, y, "For discussion purposes only - Not a Tax Invoice", "F2", 10.5, rust);
+  y -= 20;
+  drawText(margin, y, "Estimated amount: " + pdfMoney(d.calc.total), "F2", 13, green);
+  y -= 18;
+  wrapped(margin, "This is a preliminary estimate, not a final quotation, invoice, or payment request.",
+    contentW, "F1", 10, ink, 14);
+  wrapped(margin, "Indicative Estimate - Not a Final Quotation", contentW, "F2", 9.5, muted, 13);
+  y -= 5;
+  drawText(margin, y, "Reference: " + d.reference, "F2", 10.5, ink);
+  drawRight(right, y, "Date: " + d.date, "F2", 10.5, ink);
   y -= 14;
   drawRule(margin, y, right, hairline, 0.7);
-  y -= 28;
+  y -= 22;
 
   sectionHeading("PREPARED FOR");
   wrapped(margin, d.name, contentW, "F2", 11.5, ink, 15);
@@ -1376,15 +1407,16 @@ function buildEstimatePdf(d) {
   wrapped(margin, "Delivery: " + d.location, contentW, "F1", 10.5, ink, 14);
   if (d.timeline) wrapped(margin, "Timeline: " + d.timeline, contentW, "F1", 10.5, ink, 14);
   if (d.budget) wrapped(margin, "Budget: " + d.budget, contentW, "F1", 10.5, ink, 14);
-  y -= 10;
+  y -= 6;
 
   sectionHeading("PRODUCT");
   wrapped(margin, "WS-09 - Four-seat workstation pod", contentW, "F2", 11.5, ink, 15);
   wrapped(margin, d.config + " | " + d.finish + " | " + d.storage, contentW, "F1", 10.5, ink, 14);
   wrapped(margin, "Quantity: " + d.qty + (d.qty === 1 ? " unit" : " units"), contentW, "F1", 10.5, ink, 14);
   if (d.requirements) wrapped(margin, "Requirements: " + d.requirements, contentW, "F1", 10.5, ink, 14);
-  y -= 14;
+  y -= 8;
 
+  sectionHeading("Sample/Indicative Rates");
   var qtyRight = margin + 300;
   var unitRight = margin + 398;
   ensure(70);
@@ -1393,7 +1425,7 @@ function buildEstimatePdf(d) {
   drawRight(qtyRight, y - 12, "Qty", "F2", 9.5, green);
   drawRight(unitRight, y - 12, "Unit price", "F2", 9.5, green);
   drawRight(right - 8, y - 12, "Amount", "F2", 9.5, green);
-  y -= 42;
+  y -= 38;
 
   function itemRow(item, sub, qty, unit, amount) {
     var itemLines = pdfWrapText(item, 252, "F2", 10.5);
@@ -1414,7 +1446,7 @@ function buildEstimatePdf(d) {
     drawRight(right - 8, rowY, pdfMoney(amount), "F1", 10.5, ink);
     y -= 6;
     drawRule(margin, y, right, hairline, 0.6);
-    y -= 18;
+    y -= 15;
   }
 
   itemRow("Four-seat workstation pod (WS-09)", d.config + " | " + d.finish,
@@ -1433,26 +1465,31 @@ function buildEstimatePdf(d) {
   }
   totalRow("Subtotal (items)", d.calc.items, false, 10.5);
   totalRow("Transport (flat)", d.calc.transport, false, 10.5);
-  totalRow("GST @ 18%", d.calc.gst, false, 10.5);
+  totalRow("GST @ 18% (indicative)", d.calc.gst, false, 10.5);
   ensure(34);
   drawRule(totalLabelX, y + 8, right, rust, 1.1);
   y -= 8;
-  totalRow("Total", d.calc.total, true, 13);
-  y -= 12;
-
-  sectionHeading("PLEASE NOTE");
-  wrapped(margin, "Prices shown are demo values for this preview. They are not Eleganc prices.",
-    contentW, "F1", 10, ink, 14);
+  totalRow("Estimated amount", d.calc.total, true, 13);
   y -= 4;
-  wrapped(margin, "Indicative Estimate - Not a Final Quotation.", contentW, "F2", 10, ink, 14);
+
+  sectionHeading("Important Disclaimer");
+  wrapped(margin, "Prices are indicative and subject to confirmation of approved rates, final specifications, GST, transportation and other applicable charges. Final quotation will be shared by EMS after reviewing the requirements.",
+    contentW, "F1", 10, ink, 12.5);
+  y -= 2;
+  wrapped(margin, "Sample/Indicative Rates: prices shown are demo values for this preview. They are not Eleganc prices.",
+    contentW, "F1", 10, ink, 12.5);
+  y -= 2;
+  wrapped(margin, "Indicative Estimate - Not a Final Quotation.", contentW, "F2", 10, ink, 12.5);
   wrapped(margin, "Final pricing is subject to approved rates, GST, transport charges and confirmation by EMS.",
-    contentW, "F1", 10, ink, 14);
+    contentW, "F1", 10, ink, 12.5);
 
   pages.forEach(function (pageOps, index) {
     ops = pageOps;
-    drawRule(margin, 42, right, hairline, 0.6);
-    drawText(margin, 30, "Design preview by Rudra Pratap Singh", "F1", 8, muted);
-    drawRight(right, 30, "Page " + (index + 1) + " of " + pages.length, "F1", 8, muted);
+    drawRule(margin, 56, right, hairline, 0.6);
+    drawText(margin, 43, "Design preview by Rudra Pratap Singh", "F1", 8, muted);
+    drawRight(right, 43, "Page " + (index + 1) + " of " + pages.length, "F1", 8, muted);
+    var safeguard = "NOT VALID FOR PAYMENT OR TAX CLAIM";
+    drawText((pageW - pdfTextWidth(safeguard, "F2", 8.5)) / 2, 28, safeguard, "F2", 8.5, rust);
   });
 
   var objects = [];
