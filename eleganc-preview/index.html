@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <script>if(!window.matchMedia||!window.matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("anim");</script>
 <title>Four-seat workstation pod (WS-09) — Eleganc Modular System Pvt Ltd | Design preview</title>
-<meta name="description" content="Design preview by Rudra — improved product page and quote flow for Eleganc Modular System Pvt Ltd.">
+<meta name="description" content="Design preview by Rudra Pratap Singh Pratap Singh — product page and quote flow for Eleganc Modular System Pvt Ltd.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -505,11 +505,38 @@ footer{padding-top:clamp(72px,8vw,96px)}
   .field.invalid textarea{animation:none !important}
   .enquiry-detail .ai-card::after{display:none}
 }
+
+/* Small-screen overflow guards (layout only) */
+.product-grid>*,.quote-grid>*,.optionb-grid>*,.related-grid>*,.spec-grid>*,.footer-grid>*{min-width:0}
+.progress .bar{min-width:0}
+svg{max-width:100%}
+@media (max-width:480px){
+  table.est{font-size:12.5px}
+  table.est td{padding:12px 3px}
+  table.est th{padding:10px 3px;letter-spacing:.05em}
+  table.est td:first-child{min-width:64px;padding-right:8px}
+  .cta-row .btn{min-width:0}
+}
+
+@media (max-width:480px){
+  .header-actions .shortlist{display:none}
+  .logo-text .iso,.logo-text .tag{display:none}
+  .gallery-main,.thumbs{min-width:0;max-width:100%}
+  :has(> .gallery-main){min-width:0;max-width:100%}
+  :has(> * > .gallery-main){grid-template-columns:minmax(0,1fr)!important}
+  .thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .thumb{min-width:0}
+}
+@media (min-width:1024px) and (max-width:1099px){
+  nav.main{display:none}
+  .header-actions{margin-left:auto}
+  .header-actions .hamburger{display:grid;place-items:center}
+}
 </style>
 </head>
 <body>
 
-<div class="preview-strip">Design preview by <strong>Rudra</strong> &nbsp;·&nbsp; Not the live Eleganc website</div>
+<div class="preview-strip"><strong>Design preview by Rudra Pratap Singh</strong> &nbsp;·&nbsp; This is not the live Eleganc website</div>
 
 <header>
   <div class="wrap header-in">
@@ -527,10 +554,10 @@ footer{padding-top:clamp(72px,8vw,96px)}
       <a href="#" onclick="showView('product');return false;">Home</a>
       <a href="#" onclick="showView('product');return false;">Products ▾</a>
       <a href="#" onclick="showView('product');return false;">Gallery</a>
-      <a href="#" onclick="return false;">Projects</a>
-      <a href="#" onclick="return false;">Blog</a>
-      <a href="#" onclick="return false;">About</a>
-      <a href="#" onclick="return false;">Contact</a>
+      <a href="https://officemodularfurniture.com/projects" target="_blank" rel="noopener">Projects</a>
+      <a href="https://officemodularfurniture.com/blog" target="_blank" rel="noopener">Blog</a>
+      <a href="https://officemodularfurniture.com/about" target="_blank" rel="noopener">About</a>
+      <a href="https://officemodularfurniture.com/contact" target="_blank" rel="noopener">Contact</a>
     </nav>
     <div class="header-actions">
       <button class="shortlist" type="button" onclick="showView('quote1')" aria-label="Shortlist">
@@ -554,17 +581,17 @@ footer{padding-top:clamp(72px,8vw,96px)}
   <nav>
     <a href="#" onclick="closeMenu();showView('product');return false;">Home</a>
     <a href="#" onclick="closeMenu();showView('product');return false;">Gallery</a>
-    <a href="#" onclick="return false;">Projects</a>
-    <a href="#" onclick="return false;">Blog</a>
-    <a href="#" onclick="return false;">About</a>
-    <a href="#" onclick="return false;">Contact</a>
+    <a href="https://officemodularfurniture.com/projects" target="_blank" rel="noopener">Projects</a>
+    <a href="https://officemodularfurniture.com/blog" target="_blank" rel="noopener">Blog</a>
+    <a href="https://officemodularfurniture.com/about" target="_blank" rel="noopener">About</a>
+    <a href="https://officemodularfurniture.com/contact" target="_blank" rel="noopener">Contact</a>
   </nav>
   <div class="mm-extra">
     <button class="btn btn-outline" type="button" onclick="closeMenu();showView('quote1')">Shortlist (1)</button>
     <button class="btn" type="button" onclick="closeMenu();goQuote()">Get a quote ↗</button>
     <a href="tel:+917290058355" style="font-weight:600">Call +91 72900 58355</a>
     <a href="https://wa.me/917290058355" target="_blank" rel="noopener" style="font-weight:600;color:var(--green)">WhatsApp us ↗</a>
-    <p style="font-size:12.5px;color:var(--muted)">Design preview by Rudra</p>
+    <p style="font-size:12.5px;color:var(--muted)">Design preview by Rudra Pratap Singh</p>
   </div>
 </div>
 
@@ -583,7 +610,7 @@ footer{padding-top:clamp(72px,8vw,96px)}
             <circle cx="52" cy="10" r="4" stroke="#a68d5f" stroke-width="2"/>
           </svg>
           <p class="ph-title" id="galleryLabel">Product photo — to be provided by EMS</p>
-          <p class="ph-sub">WS-09 · Four-seat workstation pod · Placeholder image</p>
+          <p class="ph-sub">WS-09 · Four-seat workstation pod · Placeholder photo</p>
         </div>
         <div class="thumbs" aria-label="Product gallery">
           <button class="thumb selected" type="button" onclick="setGallery(this,'Product photo — to be provided by EMS')">Front view<span>placeholder</span></button>
@@ -591,21 +618,21 @@ footer{padding-top:clamp(72px,8vw,96px)}
           <button class="thumb" type="button" onclick="setGallery(this,'Worktop detail photo — to be provided by EMS')">Worktop detail<span>placeholder</span></button>
           <button class="thumb" type="button" onclick="setGallery(this,'Installed office photo — to be provided by EMS')">In office<span>placeholder</span></button>
         </div>
-        <p class="small-note">Images above are placeholders for this design preview. The final page will use Eleganc product photography.</p>
+        <p class="small-note">These are placeholder images for this preview. The final page will use photos from Eleganc.</p>
       </div>
       <div>
         <p class="eyebrow">Custom Design · WS-09</p>
         <h1>Four-seat workstation <em>pod.</em></h1>
-        <p class="lead">A four-seat workstation pod for team seating, made to order in Greater Noida. Choose your configuration, finish and storage below, then request a quote — your selections carry into the quote form.</p>
+        <p class="lead">This pod seats four people. It is made to order in Greater Noida. Pick the screens, finish and storage you want below. Your choices will carry over to the quote form.</p>
         <div class="price-line">
           <span class="price">Price on request</span>
           <span class="made">Made to order</span>
         </div>
         <ul class="benefits">
-          <li>Four work seats in one shared pod layout</li>
+          <li>Seats four people in one pod</li>
           <li>Made to order in Greater Noida</li>
-          <li>Configuration, finish and storage chosen by you</li>
-          <li>Share your floor plan or room size for a layout and quote</li>
+          <li>You choose the screens, finish and storage</li>
+          <li>Send your floor plan or room size. We will suggest a layout and price</li>
         </ul>
         <p class="opt-label">Configuration</p>
         <div class="chips" id="pConfig">
@@ -628,7 +655,7 @@ footer{padding-top:clamp(72px,8vw,96px)}
           <button class="btn" type="button" onclick="goQuote()">Get a Quote →</button>
           <a class="btn btn-outline" href="https://wa.me/917290058355?text=Hello%20Eleganc%2C%20I%20would%20like%20a%20quote%20for%20the%20WS-09%20four-seat%20workstation%20pod." target="_blank" rel="noopener">WhatsApp us</a>
         </div>
-        <p class="small-note">Made to order in Greater Noida. Share your floor plan or room size for a layout and quote.</p>
+        <p class="small-note">Made to order in Greater Noida. Send your floor plan or room size and we will suggest a layout and price.</p>
       </div>
     </div>
   </div>
@@ -636,8 +663,8 @@ footer{padding-top:clamp(72px,8vw,96px)}
   <div class="band-white">
     <div class="wrap section">
       <p class="eyebrow">Specifications</p>
-      <h2>Everything a buyer needs, <em>on one page.</em></h2>
-      <p class="lead">This specification block is the improvement being previewed. Details marked “To be confirmed” will be filled from Eleganc product data before publishing — nothing here is guessed.</p>
+      <h2>All the details, <em>on one page.</em></h2>
+      <p class="lead">This is the new part shown in this preview. Where it says “To be confirmed”, Eleganc will fill in the detail before the page goes live. Nothing here has been guessed.</p>
       <dl class="spec-grid">
         <div class="spec-row"><dt>Product code</dt><dd>WS-09</dd></div>
         <div class="spec-row"><dt>Seats</dt><dd>4</dd></div>
@@ -661,19 +688,19 @@ footer{padding-top:clamp(72px,8vw,96px)}
         <div class="rel-img">Product photo — to be provided by EMS</div>
         <p class="rel-cat">Workstations</p>
         <h3>Corner workstation with storage</h3>
-        <p>Corner seating with built-in storage for compact cabins.</p>
+        <p>A corner desk with storage, for small cabins.</p>
       </article>
       <article class="rel-card">
         <div class="rel-img">Product photo — to be provided by EMS</div>
         <p class="rel-cat">Desking</p>
         <h3>Linear bench desk with screens</h3>
-        <p>Straight bench desking with privacy screens for open floors.</p>
+        <p>A straight bench desk with screens, for open floors.</p>
       </article>
       <article class="rel-card">
         <div class="rel-img">Product photo — to be provided by EMS</div>
         <p class="rel-cat">Meeting Tables</p>
         <h3>Round meeting table</h3>
-        <p>Round table for meeting rooms and discussion areas.</p>
+        <p>A round table for meeting rooms.</p>
       </article>
     </div>
   </div>
@@ -681,8 +708,8 @@ footer{padding-top:clamp(72px,8vw,96px)}
   <div class="cta-band">
     <div class="wrap section">
       <p class="eyebrow" style="color:var(--peach)">Planning an office?</p>
-      <h2>Get a layout and quote for <em>your floor.</em></h2>
-      <p>Share your floor plan or room size and the team will suggest a workstation layout with a clear estimate.</p>
+      <h2>Get a layout and price for <em>your floor.</em></h2>
+      <p>Send your floor plan or room size. The team will suggest a layout and give you a clear estimate.</p>
       <button class="btn btn-cream" type="button" onclick="goQuote()">Get a Quote →</button>
     </div>
   </div>
@@ -692,7 +719,7 @@ footer{padding-top:clamp(72px,8vw,96px)}
   <div class="wrap">
     <p class="breadcrumb"><a href="#" onclick="showView('product');return false;">Home</a><span>/</span><a href="#" onclick="showView('product');return false;">Four-seat workstation pod</a><span>/</span>Get a Quote</p>
     <p class="eyebrow">Get a Quote</p>
-    <h1>Configure your <em>workstation.</em></h1>
+    <h1>Choose your <em>workstation.</em></h1>
     <div class="progress"><span class="step-txt">Step 1 of 2</span><span class="bar"><i style="width:50%"></i></span><span style="font-size:13px;color:var(--muted)">Configuration</span></div>
     <div class="quote-grid">
       <form id="formStep1" novalidate onsubmit="return submitStep1(event)">
@@ -728,13 +755,13 @@ footer{padding-top:clamp(72px,8vw,96px)}
         </div>
         <div class="field" style="margin-top:26px">
           <label class="flabel" for="qReq">Additional requirements</label>
-          <textarea id="qReq" placeholder="Floor size, cable management, delivery floor, installation needs…"></textarea>
+          <textarea id="qReq" placeholder="Room size, cables, delivery floor, fitting needs…"></textarea>
         </div>
         <div class="form-actions">
           <button class="back-link" type="button" onclick="showView('product')">← Back to product</button>
           <button class="btn" type="submit">Continue →</button>
         </div>
-        <p class="small-note">Design preview by Rudra. No enquiry is sent from this preview.</p>
+        <p class="small-note">Design preview by Rudra Pratap Singh. No enquiry is sent from this preview.</p>
       </form>
       <aside class="summary-card" aria-label="Your selection">
         <p class="code">WS-09</p>
@@ -746,7 +773,7 @@ footer{padding-top:clamp(72px,8vw,96px)}
           <div><dt>Storage</dt><dd id="sStorage">Pedestal storage</dd></div>
           <div><dt>Price</dt><dd>Price on request</dd></div>
         </dl>
-        <p class="small-note">An indicative estimate with demo values is shown at the end of this preview flow.</p>
+        <p class="small-note">At the end, you will see a sample estimate with demo prices.</p>
       </aside>
     </div>
   </div>
@@ -809,9 +836,9 @@ footer{padding-top:clamp(72px,8vw,96px)}
         </div>
         <div class="form-actions">
           <button class="back-link" type="button" onclick="showView('quote1')">← Back</button>
-          <button class="btn" type="submit">See Indicative Estimate →</button>
+          <button class="btn" type="submit">See the estimate →</button>
         </div>
-        <p class="small-note">Preview only — no enquiry has been sent. In the full version, this step sends the enquiry to the Eleganc team and saves it in the enquiry dashboard.</p>
+        <p class="small-note">This is only a preview. No enquiry is sent. In the full version, this step sends the enquiry to the Eleganc team and saves it in the dashboard.</p>
       </form>
       <aside class="summary-card" aria-label="Your selection">
         <p class="code">WS-09</p>
@@ -823,7 +850,7 @@ footer{padding-top:clamp(72px,8vw,96px)}
           <div><dt>Storage</dt><dd id="s2Storage">Pedestal storage</dd></div>
           <div><dt>Price</dt><dd>Price on request</dd></div>
         </dl>
-        <p class="small-note">Made to order in Greater Noida. Share your floor plan or room size for a layout and quote.</p>
+        <p class="small-note">Made to order in Greater Noida. Send your floor plan or room size and we will suggest a layout and price.</p>
       </aside>
     </div>
   </div>
@@ -834,7 +861,7 @@ footer{padding-top:clamp(72px,8vw,96px)}
     <p class="breadcrumb"><a href="#" onclick="showView('product');return false;">Home</a><span>/</span><a href="#" onclick="showView('quote1');return false;">Get a Quote</a><span>/</span>Indicative Estimate</p>
     <p class="eyebrow">Estimate Preview</p>
     <h1>Your indicative <em>estimate.</em></h1>
-    <p class="lead">Preview only — no enquiry has been sent. This is how a buyer-ready estimate could look in the full version, ready to forward for management approval.</p>
+    <p class="lead">This is only a preview. No enquiry has been sent. In the full version, the buyer can forward this estimate to their manager for approval.</p>
     <div class="estimate-doc">
       <span class="demo-tag">Demo values — not EMS prices</span>
       <div class="est-head">
@@ -876,10 +903,10 @@ footer{padding-top:clamp(72px,8vw,96px)}
       <button class="btn" type="button" disabled title="Available in the full version">Download PDF (available in full version)</button>
       <a class="btn btn-outline" href="https://wa.me/917290058355?text=Hello%20Eleganc%2C%20I%20would%20like%20a%20quote%20for%20the%20WS-09%20four-seat%20workstation%20pod." target="_blank" rel="noopener">Discuss on WhatsApp</a>
     </div>
-    <p class="small-note">Design preview by Rudra. Demo values are used in this preview only and are not Eleganc prices.</p>
+    <p class="small-note">Design preview by Rudra Pratap Singh. Demo prices are used in this preview only. They are not Eleganc prices.</p>
     <div class="optionb-entry">
       <button class="btn btn-outline btn-sm" type="button" onclick="openOptionB()">See Option B concept →</button>
-      <span class="small-note">Separate concept screen: enquiry dashboard with AI assistant (Option B only).</span>
+      <span class="small-note">A separate concept screen. It shows the enquiry dashboard with the AI assistant. This is part of Option B only.</span>
     </div>
   </div>
 </section>
@@ -889,7 +916,7 @@ footer{padding-top:clamp(72px,8vw,96px)}
     <p class="breadcrumb"><a href="#" onclick="showView('product');return false;">Home</a><span>/</span>Option B Preview</p>
     <p class="eyebrow">Option B · Enquiry Dashboard + AI Assistant</p>
     <h1>Option B Preview – Concept Only</h1>
-    <p class="lead">A concept of the enquiry dashboard included in Option B: every enquiry in one list, a sample AI summary for the sales team, and a suggested draft reply to review and edit. Demo data only — no real AI, login, database or sending.</p>
+    <p class="lead">This is a concept of the dashboard in Option B. All enquiries sit in one list. The team sees a sample AI summary and a draft reply they can check and edit. This uses demo data only. There is no real AI, login or database here, and nothing is sent.</p>
     <div class="optionb-note"><strong>Not included in Starter or Option A.</strong><br>
     <span style="color:var(--muted)">Demo data — concept only. Nothing on this screen is sent anywhere.</span></div>
     <div class="form-actions" style="margin:0 0 26px">
@@ -903,7 +930,7 @@ footer{padding-top:clamp(72px,8vw,96px)}
       </div>
       <div class="enquiry-detail" id="enquiryDetail" aria-live="polite"></div>
     </div>
-    <p class="small-note" style="padding-bottom:40px">Design preview by Rudra. Sample AI summaries and draft replies are hardcoded demo content in this preview; in the full version the team reviews every reply before sending.</p>
+    <p class="small-note" style="padding-bottom:40px">Design preview by Rudra Pratap Singh. The AI summaries and draft replies here are fixed demo text. In the full version, the team checks every reply before it is sent.</p>
   </div>
 </section>
 </main>
@@ -913,7 +940,7 @@ footer{padding-top:clamp(72px,8vw,96px)}
     <div class="footer-grid">
       <div class="footer-brand">
         <p class="word">Eleganc<sup style="font-size:13px">™</sup></p>
-        <p>Eleganc Modular System Pvt Ltd<br>Seating, desking &amp; storage systems, made to order in Greater Noida, Uttar Pradesh.</p>
+        <p>Eleganc Modular System Pvt Ltd<br>Seating, desking and storage, made to order in Greater Noida, Uttar Pradesh.</p>
         <p style="margin-top:16px"><a href="tel:+917290058355" style="display:inline;color:#f7f0df;font-weight:600">+91 72900 58355</a></p>
       </div>
       <div>
@@ -926,11 +953,11 @@ footer{padding-top:clamp(72px,8vw,96px)}
       </div>
       <div>
         <h4>Company</h4>
-        <a href="#" onclick="return false;">About</a>
-        <a href="#" onclick="return false;">Projects</a>
+        <a href="https://officemodularfurniture.com/about" target="_blank" rel="noopener">About</a>
+        <a href="https://officemodularfurniture.com/projects" target="_blank" rel="noopener">Projects</a>
         <a href="#" onclick="return false;">Gallery</a>
-        <a href="#" onclick="return false;">Blog</a>
-        <a href="#" onclick="return false;">Contact</a>
+        <a href="https://officemodularfurniture.com/blog" target="_blank" rel="noopener">Blog</a>
+        <a href="https://officemodularfurniture.com/contact" target="_blank" rel="noopener">Contact</a>
       </div>
       <div>
         <h4>Get a Quote</h4>
@@ -942,7 +969,7 @@ footer{padding-top:clamp(72px,8vw,96px)}
     </div>
     <div class="footer-bottom">
       <span>© Eleganc Modular System Pvt Ltd · Greater Noida</span>
-      <span>Design preview by Rudra — not the live website</span>
+      <span>Design preview by Rudra Pratap Singh — not the live website</span>
     </div>
   </div>
 </footer>
@@ -1163,7 +1190,7 @@ function renderEstimate() {
     "<td class='num'>" + s.qty + "</td><td class='num'>" + inr(DEMO.unit) + "</td>" +
     "<td class='num'>" + inr(DEMO.unit * s.qty) + "</td></tr>";
   if (s.withStorage) {
-    rows += "<tr><td>Pedestal storage<br><span style='color:var(--muted);font-size:13.5px'>Per workstation unit</span></td>" +
+    rows += "<tr><td>Pedestal storage<br><span style='color:var(--muted);font-size:13.5px'>For each workstation</span></td>" +
       "<td class='num'>" + s.qty + "</td><td class='num'>" + inr(DEMO.storage) + "</td>" +
       "<td class='num'>" + inr(DEMO.storage * s.qty) + "</td></tr>";
   }
@@ -1266,69 +1293,69 @@ var demoEnquiries = [
     id: "demo-a",
     company: "Demo Company A",
     contact: "Sample contact (demo)",
-    requirement: "12 four-seat workstation pods with privacy screens for a new office floor",
+    requirement: "12 four-seat pods with screens, for a new office floor",
     assigned: "Demo Member 1",
     status: "New",
     statusClass: "status-new",
     summary: {
-      requirements: "12 × WS-09 four-seat workstation pods, with privacy screens, pedestal storage. Floor plan to be shared by the buyer.",
+      requirements: "12 WS-09 four-seat pods. With privacy screens and pedestal storage. The buyer will share the floor plan.",
       quantity: "12 units (48 seats)",
       budget: "₹3,00,000 – ₹4,00,000 (demo)",
       timeline: "Within 1 month",
       city: "Sector 62, Noida (demo)"
     },
-    draft: "Dear Sir/Madam,\n\nThank you for your enquiry for 12 four-seat workstation pods with privacy screens and pedestal storage. We have noted your budget range and one-month timeline.\n\nCould you please share your floor plan or room size? Our team will then prepare a layout and a confirmed quotation for your review.\n\nRegards,\nEleganc Modular System Pvt Ltd\n(Demo draft — please review and edit before sending.)"
+    draft: "Dear Sir/Madam,\n\nThank you for asking about 12 four-seat workstation pods with privacy screens and pedestal storage. We have noted your budget and your one-month timeline.\n\nPlease share your floor plan or room size. We will then make a layout and send a confirmed price for your review.\n\nRegards,\nEleganc Modular System Pvt Ltd\n(Demo draft — please review and edit before sending.)"
   },
   {
     id: "demo-b",
     company: "Demo Company B",
     contact: "Sample contact (demo)",
-    requirement: "6 workstation pods without screens for a training room",
+    requirement: "6 pods without screens, for a training room",
     assigned: "Demo Member 2",
     status: "In progress",
     statusClass: "status-progress",
     summary: {
-      requirements: "6 × WS-09 four-seat workstation pods, without screens, no storage. Cable management details requested.",
+      requirements: "6 WS-09 four-seat pods. No screens and no storage. The buyer asked about cables.",
       quantity: "6 units (24 seats)",
       budget: "₹1,00,000 – ₹1,50,000 (demo)",
       timeline: "Within 2 weeks",
       city: "Greater Noida (demo)"
     },
-    draft: "Dear Sir/Madam,\n\nThank you for your enquiry for 6 four-seat workstation pods without screens for your training room. We have noted your two-week timeline.\n\nOur team is checking the layout and cable-management options and will share a confirmed quotation shortly. Please let us know the room measurements if available.\n\nRegards,\nEleganc Modular System Pvt Ltd\n(Demo draft — please review and edit before sending.)"
+    draft: "Dear Sir/Madam,\n\nThank you for asking about 6 four-seat workstation pods without screens for your training room. We have noted your two-week timeline.\n\nWe are checking the layout and cable options. We will send a confirmed price soon. Please share the room size if you have it.\n\nRegards,\nEleganc Modular System Pvt Ltd\n(Demo draft — please review and edit before sending.)"
   },
   {
     id: "demo-c",
     company: "Demo Company C",
     contact: "Sample contact (demo)",
-    requirement: "20 workstation pods with storage for a 80-seat office setup",
+    requirement: "20 pods with storage, for an 80-seat office",
     assigned: "Demo Member 1",
     status: "Quoted",
     statusClass: "status-quoted",
     summary: {
-      requirements: "20 × WS-09 four-seat workstation pods, with privacy screens and pedestal storage. Installation on the second floor.",
+      requirements: "20 WS-09 four-seat pods. With privacy screens and pedestal storage. Fitting is on the second floor.",
       quantity: "20 units (80 seats)",
       budget: "Above ₹3,00,000 (demo)",
       timeline: "1–3 months",
       city: "Gurugram (demo)"
     },
-    draft: "Dear Sir/Madam,\n\nThank you for your enquiry for 20 four-seat workstation pods with privacy screens and pedestal storage. As discussed, we have shared the indicative estimate for your management review.\n\nPlease let us know if you would like any change in configuration or quantity, and we will revise the quotation.\n\nRegards,\nEleganc Modular System Pvt Ltd\n(Demo draft — please review and edit before sending.)"
+    draft: "Dear Sir/Madam,\n\nThank you for asking about 20 four-seat workstation pods with privacy screens and pedestal storage. As discussed, we have sent the estimate for your manager to review.\n\nPlease tell us if you want any change to the setup or quantity. We will update the price.\n\nRegards,\nEleganc Modular System Pvt Ltd\n(Demo draft — please review and edit before sending.)"
   },
   {
     id: "demo-d",
     company: "Demo Company D",
     contact: "Sample contact (demo)",
-    requirement: "4 workstation pods, finish and delivery date to be confirmed",
+    requirement: "4 pods. Finish and delivery date are still to be confirmed",
     assigned: "Demo Member 3",
     status: "Follow-up due",
     statusClass: "status-followup",
     summary: {
-      requirements: "4 × WS-09 four-seat workstation pods. Finish selection and preferred delivery date still to be confirmed with the buyer.",
+      requirements: "4 WS-09 four-seat pods. The finish and delivery date are still to be confirmed with the buyer.",
       quantity: "4 units (16 seats)",
       budget: "Not decided yet (demo)",
       timeline: "Just planning",
       city: "Delhi (demo)"
     },
-    draft: "Dear Sir/Madam,\n\nThank you for your enquiry for 4 four-seat workstation pods. We wanted to check whether you have finalised the finish and your preferred delivery timeline.\n\nOnce you confirm, our team will prepare a confirmed quotation for your review.\n\nRegards,\nEleganc Modular System Pvt Ltd\n(Demo draft — please review and edit before sending.)"
+    draft: "Dear Sir/Madam,\n\nThank you for asking about 4 four-seat workstation pods. Have you decided on the finish and the delivery date?\n\nOnce you confirm, we will send a confirmed price for your review.\n\nRegards,\nEleganc Modular System Pvt Ltd\n(Demo draft — please review and edit before sending.)"
   }
 ];
 var lastSubmittedEnquiry = null;
@@ -1357,7 +1384,7 @@ function captureSubmittedEnquiry() {
     summary: {
       requirements: s.qty + " × WS-09 four-seat workstation pod, " + s.config +
         ", " + s.finish + ", " + s.storage + "." +
-        (s.requirements ? " Additional requirements: " + s.requirements : " No additional requirements entered."),
+        (s.requirements ? " You also asked for: " + s.requirements : " No extra requirements were added."),
       quantity: s.qty + (s.qty === 1 ? " unit" : " units") + " (" + (s.qty * 4) + " seats)",
       budget: budget || "Not provided",
       timeline: timeline || "Not provided",
@@ -1367,7 +1394,7 @@ function captureSubmittedEnquiry() {
       " for delivery to " + location + ". We have noted your requirement" +
       (timeline ? ", timeline (" + timeline + ")" : "") +
       (budget ? " and budget range (" + budget + ")" : "") + ".\n\n" +
-      "Our team will review the details and share a confirmed quotation. Final pricing is subject to approved rates, GST, transport charges and confirmation by EMS.\n\n" +
+      "Our team will check the details and send a confirmed price. Final pricing is subject to approved rates, GST, transport charges and confirmation by EMS.\n\n" +
       "Regards,\nEleganc Modular System Pvt Ltd\n(Demo draft — please review and edit before sending.)"
   };
 }
@@ -1419,7 +1446,7 @@ function selectEnquiry(id, scrollToDetail) {
     "<span>Assigned: <strong>" + esc(e.assigned) + "</strong></span>" +
     "<span class='status-chip " + esc(e.statusClass) + "'>" + esc(e.status) + "</span></div>" +
     "<div class='ai-card'><h3>Sample AI summary</h3>" +
-    "<p class='ai-sub'>Demo summary for the sales team. In the full version this is generated from the enquiry; prices are never quoted automatically.</p>" +
+    "<p class='ai-sub'>This is a demo summary for the sales team. In the full version, it is made from the enquiry. Prices are never quoted automatically.</p>" +
     "<dl class='ai-rows'>" +
     "<div style='--i:0'><dt>Requirements</dt><dd>" + esc(sm.requirements) + "</dd></div>" +
     "<div style='--i:1'><dt>Quantity</dt><dd>" + esc(sm.quantity) + "</dd></div>" +
