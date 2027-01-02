@@ -1003,7 +1003,7 @@ function inr(n) { return "₹" + Number(n).toLocaleString("en-IN"); }
 
 var viewOrder = { product: 0, quote1: 1, quote2: 2, estimate: 3, optionb: 4 };
 var currentView = "product";
-function showView(name) {
+function renderView(name) {
   var dir = viewOrder[name] > viewOrder[currentView] ? "dir-fwd"
     : viewOrder[name] < viewOrder[currentView] ? "dir-back" : "";
   ["product", "quote1", "quote2", "estimate", "optionb"].forEach(function (v) {
@@ -1032,6 +1032,65 @@ function showView(name) {
   document.getElementById("stickyBar").style.display = (name === "product") ? "" : "none";
   window.scrollTo(0, 0);
 }
+
+/* Browser back/forward between screens. Every screen change gets a
+   history entry (pushState with a #screen hash), so the device back
+   button moves to the previous screen and forward returns. Entered
+   data is never rebuilt — views are only shown/hidden — so it
+   survives back/forward untouched.
+   In-page Back/Continue stay in sync: if the target screen is the
+   previous/next history entry, we move through history instead of
+   pushing a duplicate entry, so in-page Back followed by browser
+   back does not bounce forward. Any other jump pushes a new entry.
+   The first screen (product) is the initial entry, so pressing back
+   there leaves the preview as normal — the user is not trapped.
+   A hash present on load is ignored: the page always starts on the
+   product screen and the initial entry is replaced cleanly. */
+var navStack = ["product"];
+var navIndex = 0;
+var navReady = false;
+function navUrl(name) {
+  return name === "product"
+    ? window.location.pathname + window.location.search
+    : "#" + name;
+}
+function showView(name) {
+  if (!(name in viewOrder)) return;
+  if (name === currentView) { renderView(name); return; }
+  if (navReady && navIndex > 0 && navStack[navIndex - 1] === name) {
+    window.history.back(); /* popstate renders the previous screen */
+    return;
+  }
+  if (navReady && navIndex < navStack.length - 1 && navStack[navIndex + 1] === name) {
+    window.history.forward(); /* popstate renders the next screen */
+    return;
+  }
+  navStack = navStack.slice(0, navIndex + 1);
+  navStack.push(name);
+  navIndex++;
+  if (navReady) {
+    try {
+      window.history.pushState({ view: name, navIndex: navIndex }, "", navUrl(name));
+    } catch (e) { navReady = false; }
+  }
+  renderView(name);
+}
+window.addEventListener("popstate", function (ev) {
+  var state = ev.state;
+  if (!state || !(state.view in viewOrder)) return;
+  navIndex = (typeof state.navIndex === "number") ? state.navIndex : 0;
+  renderView(state.view);
+});
+(function initNav() {
+  try {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    window.history.replaceState({ view: "product", navIndex: 0 }, "", navUrl("product"));
+    navReady = true;
+  } catch (e) { navReady = false; }
+})();
+
 function closeMenu() { document.getElementById("mobileMenu").classList.remove("open"); }
 
 function selectedVal(groupId) {
